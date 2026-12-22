@@ -205,9 +205,65 @@
  .rt-toolbar>span>svg{display:none}
 }
 
+/* Ritmo */
+#ritmo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(26px,4vw,60px);align-items:center;padding:clamp(24px,3.2vw,43px);border-radius:18px;margin:0 0 42px;background:#e9edf5;color:#161d35;scroll-margin-top:15px}
+#ritmo :focus-visible{outline:3px solid #ffc270;outline-offset:3px}
+#ritmo small{color:#47537c}
+.rm-brand{display:flex;align-items:center;gap:14px;margin:14px 0 18px}
+#rm-title{font-size:clamp(2.8rem,4.5vw,4rem);margin:0}
+.rm-story p{color:#343f5c;max-width:56ch;font-size:1rem;line-height:1.5;margin:10px 0 0}
+.rm-story .rm-intro{font-size:clamp(1.14rem,1.5vw,1.35rem);line-height:1.35;color:#182039;letter-spacing:-.018em}
+.rm-story h4{font-size:1.35rem;line-height:1.15;margin:24px 0 0;letter-spacing:-.03em}
+.rm-demo{background:#161d35;border-radius:16px;padding:clamp(18px,2.3vw,32px);color:#f9fafc;min-width:0;box-shadow:0 8px 22px #161d3514}
+.rm-top,.rm-keys,.rm-main,#rm-sports,#rm-bars{display:flex;align-items:center}
+.rm-top{justify-content:space-between;gap:8px}
+.rm-top strong{font-size:1.13rem;letter-spacing:-.02em}
+.rm-top span{font:600 12px monospace;color:#d0fa76;letter-spacing:1px;text-transform:uppercase}
+#ritmo button{display:flex;justify-content:center;align-items:center;background:#303b59;color:#f7f9ff;font-size:14px;padding:11px 8px;min-height:42px}
+#ritmo button:enabled:hover{background:#435171}
+#ritmo button:disabled{opacity:.5;cursor:default}
+#rm-sports{gap:5px;padding:4px;background:#0e152b;border-radius:11px;margin-top:18px}
+#rm-sports button{flex:1;background:transparent;color:#c4cde2;min-height:38px}
+#rm-sports button[aria-pressed=true],#rm-sports button[aria-pressed=true]:hover{color:#fff;background:#374567;box-shadow:0 1px 4px #1117}
+.rm-main{gap:clamp(16px,2vw,32px);margin:25px 0;min-height:162px}
+.rm-clock{width:38%;max-width:176px;flex-shrink:0;position:relative}
+.rm-clock svg{display:block;transform:rotate(-90deg);fill:none;stroke-width:7;width:100%}
+.rm-clock>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#rm-time{font:600 clamp(1.6rem,2.9vw,2.55rem)/1.1 Arial;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#rm-unit{font-size:12px;color:#c3cde2;margin-top:3px}
+#rm-number{font-size:13px;color:#d0fa76;font-weight:bold}
+#rm-stage{letter-spacing:-.035em;line-height:1.12;font-size:clamp(1.25rem,1.8vw,1.6rem);margin:7px 0}
+#rm-effort{color:#ced7ec;font-size:15px;line-height:1.4}
+.rm-timeline .rm-top strong,.rm-top b{font-size:15px;font-weight:600}
+.rm-top b{white-space:nowrap}
+#rm-bars{gap:4px;margin:11px 0 8px}
+#rm-bars span{height:8px;border-radius:3px;background:#46516d}
+#rm-bars .done{background:#9cad8f}
+#rm-bars .now{background:#d0fa76}
+#rm-after{font-size:14px;color:#c7d2ec}
+.rm-keys{gap:8px;margin:20px 0 14px}
+#ritmo #rm-start{flex:1;color:#121a32;background:#d0fa76}
+#ritmo #rm-start:hover{background:#e3ffac}
+#ritmo #rm-skip{flex:1.25}
+#rm-reset{width:44px}
+#rm-reset svg{width:20px;height:20px}
+.rm-info{color:#b9c5de;font-size:13px;line-height:1.45}
+@media(max-width:990px){#ritmo{grid-template-columns:minmax(0,1fr);gap:22px}.rm-story p{max-width:none}.rm-main{justify-content:center}.rm-desc{width:50%}#rm-time{font-size:clamp(1.55rem,6vw,2.55rem)}}
+@media(max-width:580px){
+ #ritmo{padding:22px 13px 13px;margin-bottom:32px}.rm-story{padding:0 3px}.rm-brand svg{width:44px;height:44px}
+ .rm-story small{font-size:11px;letter-spacing:.35px}.rm-main{gap:12px;min-height:133px;margin:16px 0}
+ .rm-demo{padding:16px 12px}.rm-desc{flex:1;min-width:0}.rm-clock{width:36%}
+ #rm-stage{font-size:clamp(1rem,4.7vw,1.25rem);overflow-wrap:anywhere}
+ #rm-time{font-size:clamp(1.18rem,6.3vw,1.8rem)}
+ #rm-unit{font-size:10px}#rm-number{font-size:12px}#rm-effort,#rm-after{font-size:13px}
+ #ritmo button{font-size:13px;padding:8px 4px}.rm-keys{gap:5px}.rm-keys button{min-height:48px}
+ #rm-sports{gap:2px}.rm-top strong{font-size:16px}.rm-top span{font-size:11px}.rm-timeline .rm-top strong,.rm-top b{font-size:14px}
+ #ritmo #rm-skip{flex:1.5}.rm-info{font-size:12px}
+}
+
 </style>
 <nav><b><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0c383a"/><path d="M6 26L16 8L26 26H6M13 26L23 8L31 26" fill="none" stroke="#bdfa82" stroke-width="2.2"/></svg>Ali Leandro</b><div><a href="#trabajos">Proyectos</a><a href="#perfil">Perfil</a><a href="#contacto">Contacto</a></div></nav>
-<main><header><div><small>Ingeniería en sistemas · Docencia</small><h1>Cristhian Ali<br>Leandro Alvarez</h1><p>Estoy desarrollando una app de transporte público para Android. Aquí puedes probar su prototipo web y explorar los laboratorios interactivos que diseño para enseñar matemáticas e ingeniería.</p><a class="btn" href="#trabajos">Explorar proyectos</a></div>
+<main><header><div><small>Ingeniería en sistemas · Docencia</small><h1>Cristhian Ali<br>Leandro Alvarez</h1><p>Desarrollo aplicaciones Android de movilidad y entrenamiento. Aquí puedes probar el prototipo web de transporte público, explorar Ritmo y usar los laboratorios de matemáticas e ingeniería que diseño para mis clases.</p><a class="btn" href="#trabajos">Explorar proyectos</a></div>
 <div class="hero"><div class="row"><small>Geometría interactiva</small><b>Puente peatonal</b></div><div id="bridge"></div><label>Posición del pilar<input id="slider" type="range" min="1" max="14" value="6"><strong id="pos"></strong></label></div></header>
 <section id="trabajos"><div class="row"><h2>Proyectos seleccionados</h2></div><div id="transporte-publico" role="region" aria-labelledby="rt-title">
   <div class="rt-info">
@@ -257,6 +313,51 @@
       </div>
       <div id="rt-note" class="rt-note"></div>
     </div>
+  </div>
+</div>
+
+<div id="ritmo" role="region" aria-labelledby="rm-title">
+  <div class="rm-story">
+    <small>Salud y actividad física · Android</small>
+    <div class="rm-brand">
+      <svg aria-hidden="true" width="52" height="52" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#d0fa76"/><path d="M6 24H15L20 11L27 37L32 24H42" stroke="#161d35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <h3 id="rm-title">Ritmo</h3>
+    </div>
+    <p class="rm-intro">Creé Ritmo para saber qué entrenar cada día y seguir la sesión sin tener que mirar el teléfono a cada rato.</p>
+    <p>La app para Android muestra la rutina del día en la pantalla de inicio. Puedo editar el calendario, usar un temporizador por bloques y anotar cómo me sentí al terminar.</p>
+    <h4>Hacia dónde va Ritmo</h4>
+    <p>Quiero que Ritmo compare lo que planeaste con lo que hiciste. Si tuviste menos tiempo o una sesión te costó más de lo esperado, la app te propondrá cómo reorganizar la semana. Tú decidirás qué cambios aceptar.</p>
+    <p>Estoy integrando Health Connect para importar, con tu permiso, actividades de otras apps compatibles. También podrás seguir registrándolas a mano, sin necesidad de un reloj.</p>
+  </div>
+  <div class="rm-demo" role="group" aria-label="Probar el modo enfoque de Ritmo">
+    <div class="rm-top"><strong>Modo enfoque</strong><span>Demo web</span></div>
+    <div id="rm-sports" role="group" aria-label="Sesión de ejemplo">
+      <button type="button" aria-pressed="true">Carrera</button>
+      <button type="button" aria-pressed="false">Fuerza</button>
+      <button type="button" aria-pressed="false">Bicicleta</button>
+    </div>
+    <div class="rm-main">
+      <div class="rm-clock">
+        <svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="72" stroke="#3a435b"/><circle id="rm-arc" cx="80" cy="80" r="72" pathLength="1" stroke-dasharray="1 1" stroke="#d0fa76" stroke-linecap="round"/></svg>
+        <div><span id="rm-time" role="timer"></span><span id="rm-unit">min · seg</span></div>
+      </div>
+      <div class="rm-desc" aria-live="polite" aria-atomic="true">
+        <div id="rm-number"></div>
+        <h4 id="rm-stage"></h4>
+        <p id="rm-effort"></p>
+      </div>
+    </div>
+    <div class="rm-timeline">
+      <div class="rm-top"><strong id="rm-name"></strong><b id="rm-total"></b></div>
+      <div id="rm-bars" aria-hidden="true"></div>
+      <div id="rm-after"></div>
+    </div>
+    <div class="rm-keys">
+      <button id="rm-reset" type="button" aria-label="Reiniciar sesión" title="Reiniciar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button>
+      <button id="rm-start" type="button">Iniciar</button>
+      <button id="rm-skip" type="button">Siguiente bloque</button>
+    </div>
+    <div class="rm-info">Sesiones de ejemplo. Puedes saltar de un bloque a otro para probar el temporizador.</div>
   </div>
 </div>
 
@@ -765,5 +866,80 @@ $('cards').innerHTML=data.map(([title,tag,desc,,,,,n],i)=>'<article>'+render(i,n
   window.addEventListener('online',background);
 })();
 
+</script>
+<script>
+(() => {
+  // Muestras del primer bloque de cuatro semanas de Ritmo, sin datos personales.
+  const warm=['Calentamiento',5,'Inicio suave y progresivo.'];
+  const cool=['Vuelta a la calma',5,'El ritmo baja poco a poco.'];
+  const sessions=[
+    ['Carrera suave',[warm,...[1,2,3].flatMap(i=>[['Trote '+i,2,'Trote a ritmo de conversación.'],['Recuperación '+i,2,'Caminata relajada entre intervalos.']]),['Caminata suave',3,'Paso cómodo.'],cool]],
+    ['Fuerza de cuerpo completo',[['Calentamiento',4,'Marcha y movilidad de hombros y cadera.'],['Circuito',11,'Sentadillas, flexiones, puentes, remo y plancha.'],['Vuelta a la calma',3,'Respiración y movilidad suave.']]],
+    ['Bicicleta suave',[warm,['Bloque continuo',15,'Pedaleo a ritmo de conversación.'],cool]]
+  ];
+  const el=id=>document.getElementById('rm-'+id);
+  const sports=Array.from(el('sports').children);
+  let sport=0,index=0,remaining=0,startedAt=0,clock=null,blocks;
+  function stop(){
+    if(clock!==null)clearInterval(clock);
+    clock=null;
+  }
+  function updateTime(ms){
+    const seconds=Math.ceil(ms/1000);
+    el('time').textContent=[Math.floor(seconds/60),seconds%60].map(v=>String(v).padStart(2,'0')).join(':');
+    el('arc').style.strokeDashoffset=blocks[index]?String(1-ms/(60000*blocks[index][1])):'0';
+  }
+  function display(){
+    const current=blocks[index],next=blocks[index+1];
+    el('number').textContent=current?'Bloque '+(index+1)+' de '+blocks.length:'Fin de la demo';
+    el('stage').textContent=current?current[0]:'Sesión terminada';
+    el('effort').textContent=current?current[2]:'En la app puedes registrar tu esfuerzo y tus sensaciones.';
+    el('after').textContent=next?'Sigue '+next[0].toLowerCase()+' · '+next[1]+' min':current?'Último bloque':'Prueba otra actividad o repite la sesión.';
+    el('skip').disabled=!current;
+    el('skip').textContent=current&&!next?'Finalizar':'Siguiente bloque';
+    el('start').textContent=!current?'Repetir':clock!==null?'Pausar':remaining<current[1]*60000?'Continuar':'Iniciar';
+    Array.from(el('bars').children).forEach((item,i)=>item.className=i<index?'done':i===index?'now':'');
+    updateTime(remaining);
+  }
+  function reset(choice){
+    stop();sport=choice;index=0;
+    sports.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sport)));
+    blocks=sessions[sport][1];remaining=blocks[0][1]*60000;
+    el('name').textContent=sessions[sport][0];
+    el('total').textContent=blocks.reduce((total,b)=>total+b[1],0)+' min';
+    el('bars').replaceChildren(...blocks.map(b=>{const segment=document.createElement('span');segment.style.flex=b[1];return segment}));
+    display();
+  }
+  function advance(){
+    if(index>=blocks.length)return;
+    index++;remaining=blocks[index]?blocks[index][1]*60000:0;
+    if(!remaining)stop();
+    startedAt=performance.now();display();
+  }
+  function tick(){
+    let left=remaining-(performance.now()-startedAt);
+    while(left<=0&&index<blocks.length){
+      advance();
+      if(clock===null)return;
+      remaining+=left;left=remaining;
+    }
+    updateTime(left);
+  }
+  el('start').onclick=()=>{
+    if(clock!==null){
+      tick();
+      if(clock===null)return;
+      remaining=Math.max(0,remaining-(performance.now()-startedAt));stop();
+    }else{
+      if(!blocks[index])reset(sport);
+      startedAt=performance.now();clock=setInterval(tick,200);
+    }
+    display();
+  };
+  el('reset').onclick=()=>reset(sport);
+  el('skip').onclick=advance;
+  sports.forEach((btn,i)=>btn.onclick=()=>{if(sport!==i)reset(i)});
+  reset(0);
+})();
 </script>
 </html>
