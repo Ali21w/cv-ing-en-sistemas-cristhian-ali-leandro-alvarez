@@ -1,0 +1,968 @@
+<!doctype html><html lang="es-MX"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cristhian Ali Leandro Alvarez · Ingeniería en sistemas</title>
+<style>
+*{box-sizing:border-box}body{background:#fafbf8;color:#122e34;margin:0;font:17px/1.5 Arial,sans-serif}main,nav,footer{width:min(1190px,90%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:20px}nav{height:90px;border-bottom:1px solid #ccd6d1}nav b{font-size:20px;letter-spacing:-.8px;display:flex;gap:11px;align-items:center}nav a,footer a{color:inherit;text-decoration:none;font-size:15px;font-weight:bold}nav a+a{margin-left:30px}a:hover{text-decoration:underline}header{display:grid;grid-template-columns:46% 51%;gap:3%;align-items:center;padding:60px 0 64px}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:550;letter-spacing:-.055em;line-height:1.02}h1{font-size:clamp(3rem,5.6vw,5rem);margin:19px 0 24px}h2{font-size:clamp(2rem,3.5vw,3.2rem)}h3{font-size:1.65rem;margin:10px 0}p{color:#41595c;max-width:47ch}header p{font-size:1.16rem}small{font:600 13px/1.5 monospace;letter-spacing:1.3px;text-transform:uppercase;color:#067862}button,.btn{font:600 15px Arial;border:none;cursor:pointer;border-radius:7px;padding:15px 21px;display:inline-block;background:#113338;color:white;text-decoration:none}button:hover,.btn:hover{background:#056454;text-decoration:none}header .btn{margin-top:28px}.hero{border-radius:19px;background:#0d353a;color:white;padding:24px 27px 23px;overflow:hidden}.hero small{color:#a8efc3}.hero .row b{font-size:16px}.hero svg{display:block;width:110%;margin:0 -5%}.hero label,.controls{display:flex;align-items:center;gap:16px;font-size:15px}.hero label{padding-top:15px;border-top:1px solid #477071}.hero strong{color:#c4f480;white-space:nowrap}input{flex:1;min-width:45px;accent-color:#baf575;cursor:pointer}section{border-top:1px solid #bdccc6;padding:38px 0 64px}#trabajos{scroll-margin-top:12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:46px 30px;margin-top:30px}article{position:relative}article svg,#art svg{display:block;width:100%;border-radius:14px}article svg{margin-bottom:18px}article p{max-width:55ch}article button{background:transparent;color:#006d5d;padding:14px 0 5px;border-bottom:1px solid;border-radius:0}article button:hover{background:none;color:#0d3336}article button:after{position:absolute;inset:0;content:''}article:hover svg{filter:saturate(1.24)}#perfil{display:grid;grid-template-columns:1fr 2fr;gap:23px}#perfil p{max-width:62ch;margin-bottom:14px}footer{padding:27px 0;border-top:1px solid #bdccc6;flex-wrap:wrap}dialog{width:min(660px,95vw);background:#fafbf8;color:inherit;border:0;border-radius:18px;padding:25px}dialog::backdrop{background:#001a21aa}dialog h2{font-size:2rem}dialog button{padding:8px 13px;font-size:21px}dialog p{margin:14px 0;max-width:none}.controls{padding:15px 0;font-weight:bold;flex-wrap:wrap}.controls input{width:100px;accent-color:#00765e}.controls button{font-size:14px}.controls button[aria-pressed=true]{background:#008461}output{display:block;padding:15px;background:#e4efe8;border-radius:9px}dialog a{display:inline-block;margin-top:16px;color:#066758}body:has(dialog[open]){overflow:hidden}
+@media(max-width:800px){header,.grid,#perfil{grid-template-columns:1fr;gap:30px}header{padding:37px 0}nav{height:72px}nav a+a{margin-left:16px}nav a:first-child{display:none}h1{font-size:clamp(3rem,11vw,4rem)}header p{font-size:17px}.hero{padding:17px}.hero .row,.hero label{gap:8px;font-size:14px}.hero small{font-size:11px}.hero .row b{font-size:14px}nav b{font-size:17px}small{font-size:12px}.grid{gap:36px}dialog{padding:16px}.controls{gap:9px}.controls button{padding:10px 7px}footer{font-size:14px}section{padding-bottom:38px}}
+/* Taller Delta */
+#taller-delta{--pine:#10383c;--jade:#006859;--mist:#e9f1eb;--hair:#c5d7ce;margin:30px 0 48px;border-radius:18px;background:var(--mist);scroll-margin-top:16px;font-variant-numeric:tabular-nums;isolation:isolate}
+#taller-delta :focus-visible{outline:3px solid #c65a16;outline-offset:3px}
+.td-cover{padding:clamp(24px,3.1vw,42px);display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:5%;color:white;background:var(--pine);border-radius:18px 18px 0 0}
+.td-cover small{color:#afe2cb}
+#td-name{font-size:clamp(2.25rem,4vw,3.8rem);letter-spacing:-.05em;margin:10px 0 14px}
+.td-cover p{color:#f0f5f0;max-width:54ch;font-size:1.04rem}
+.td-doc{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;color:#c2f586;font-weight:bold;font-size:15px;margin-top:20px}
+.td-doc span{font-size:13px;font-weight:400;color:#e1f3e9}
+.td-results{border-collapse:collapse;width:100%;font-size:clamp(.92rem,1.45vw,1.19rem);text-align:right}
+.td-results caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.td-results th,.td-results td{padding:13px 3px;border-bottom:1px solid #416366;font-weight:400}
+.td-results th:first-child,.td-results tfoot td{text-align:left}
+.td-results thead th{font-size:14px;color:#b9d7d0}
+.td-results td:nth-child(3){font-weight:bold}
+.td-results td:nth-child(4){font-weight:bold;color:#c2f586}
+.td-results tfoot td{border:none;padding:16px 0 0;font-size:16px;color:#e0eee6}
+.td-steps{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hair)}
+.td-steps button{color:#365657;border-radius:0;background:transparent;padding:19px 4px;font-size:1rem}
+.td-steps button:hover{background:#d6e8de}
+.td-steps button[aria-pressed=true]{color:var(--jade);box-shadow:inset 0 -4px var(--jade);background:#d8ebde}
+#td-stage{display:grid;grid-template-columns: minmax(0, .8fr) minmax(0,1.3fr);grid-template-rows:1fr auto;gap:18px clamp(24px,3vw,48px);padding:clamp(24px,3.1vw,42px)}
+#td-heading{font-size:clamp(1.65rem,2.25vw,2.05rem);line-height:1.09;letter-spacing:-.04em;margin:10px 0 16px}
+.td-story p{margin:0 0 10px;color:#294948;font-size:1rem;max-width:55ch}
+.td-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#td-progress{font-size:14px;color:#46615f}
+#td-next{padding:13px 16px}
+.td-lab{grid-area:1/2/3/3;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0;background:#fff;border-radius:14px;padding:clamp(18px,2.1vw,30px)}
+#td-options,.td-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#td-options button,#td-options select{color:#224b47;background:#f2f6f3;border:1px solid #bfd4ca;padding:10px 13px;font:600 14px/1.35 Arial,sans-serif;border-radius:8px;min-height:41px;cursor:pointer;flex:1 0 auto}
+#td-options button:hover{background:#dbede3}
+#td-options [aria-pressed=true],#td-options button[aria-pressed=true]:hover,#td-options select.custom{background:var(--jade);color:#fff;border-color:var(--jade)}
+#td-options select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M1 2L7 8L13 2' fill='none' stroke='%2310383c' stroke-width='2'/%3E%3C/svg%3E");background-position:right 11px center;background-repeat:no-repeat;padding-right:32px}
+#td-options select.custom{background-color:#d6e9df;color:#123f37;padding-right:32px}
+#td-options select option{background:white;color:var(--pine)}
+#td-feedback{padding:12px 15px;font-size:15px;background:#e5f2eb;color:#16483e;line-height:1.45}
+#td-feedback.warn{background:#fcf0de;color:#853f17}
+#td-drawing{width:100%;min-width:0;font-size:15px;color:var(--pine)}
+#td-drawing svg{width:100%;display:block;max-height:255px;margin:auto}
+.td-chart-title{display:flex;align-items:baseline;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:16px;font-weight:600}
+.td-chart-title strong{font-size:1.25rem;letter-spacing:-.04em}
+.td-chart-title span{font-size:14px;color:#7d401e}
+.td-track,.td-scale{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;margin:6px 0;font-size:14px}
+.td-strip{position:relative;height:40px;border-radius:5px;background:#edf0ee;display:flex}
+.td-strip b{position:absolute;display:grid;place-items:center;height:100%;border-right:1px solid white}
+.td-strip:after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--deadline);border-left:2px dashed #c65117;box-shadow:1px 0 #ffffff80;z-index:1}
+.td-scale div{position:relative;height:22px;color:#476360;font-size:13px}
+.td-scale span{position:absolute;transform:translateX(-50%)}
+.td-legend{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#4e6564;margin-top:9px}
+.td-legend b{display:inline-block;width:14px;height:12px;margin-right:5px;vertical-align:middle;background:#d8e0dc}
+.td-cost-row{margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+.td-bar{background:#e7eeea;height:20px;border-radius:4px;margin-top:5px}
+.td-bar i{display:block;height:100%;border-radius:4px;background:#a4bcb4}
+.td-bar.active i{background:#087361}
+.td-route-head,.td-stock{display:flex;gap:12px;justify-content:space-between;align-items:center;width:100%;font-weight:600;font-size:15px}
+.td-stock input{width:80px;accent-color:var(--jade)}
+#td-options .td-stock{margin-top:7px}
+.td-stock b{white-space:nowrap}
+@media(max-width:360px){.td-results{font-size:13px}.td-results thead th{font-size:12px}.td-cover{padding-inline:12px}.td-doc{max-width:100%}}
+@media(prefers-reduced-motion:no-preference){
+ .td-motion{animation:td-in .25s ease-out}
+ .td-bar i{animation:td-bar .4s ease-out;transform-origin:left}
+ @keyframes td-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+ @keyframes td-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media(max-width:960px){
+ .td-cover{grid-template-columns:1fr;gap:16px}
+ .td-cover p,.td-story p{max-width:none}
+ .td-results{font-size:16px}
+ #td-stage{grid-template-columns:1fr;grid-template-rows:auto}
+ .td-lab{grid-area:auto}
+}
+@media(max-width:580px){
+ .td-cover{padding:22px 17px}
+ .td-cover small,#td-method{letter-spacing:.5px;font-size:12px}
+ .td-cover p{font-size:1rem}
+ .td-steps{grid-template-columns:repeat(2,1fr)}
+ .td-steps button{padding:13px 3px;font-size:15px;border-bottom:1px solid var(--hair)}
+ #td-stage{padding:21px 12px 18px;gap:10px}
+ .td-actions,.td-story{padding:0 4px}
+ .td-actions{margin-top:8px}
+ .td-results{font-size:14px}
+ .td-results th,.td-results td{padding:10px 2px}
+ .td-results thead th{font-size:12px}
+ .td-results tfoot td{font-size:14px}
+ .td-results tbody td{white-space:nowrap}
+ .td-results tbody th{width:26%}
+ .td-lab{padding:15px 11px;gap:15px}
+ #td-options button,#td-options select{padding:10px 7px;font-size:14px}
+ #td-options select{padding-right:28px}
+ .td-track,.td-scale{grid-template-columns:60px minmax(0,1fr);font-size:13px}
+ .td-scale div{font-size:12px}
+ .td-chart-title{margin-bottom:12px}
+ .td-chart-title strong{font-size:18px}
+ .td-stock,.td-legend{gap:5px}
+ .td-legend{font-size:12px}
+ .td-route-head{font-size:14px}
+ #td-progress{font-size:13px}
+ #td-next{font-size:14px;padding:12px}
+ .td-doc{font-size:14px;gap:6px}
+ .td-doc span{font-size:12px}
+}
+/* Prototipo de movilidad */
+#transporte-publico{--leaf:#096654;--paper:#edf3ee;--ink:#10383c;--route:#2853d5;--pad:clamp(22px,3vw,40px);background:var(--paper);border-radius:18px;margin:30px 0 42px;display:grid;grid-template-columns:minmax(320px, .82fr) minmax(0,1.18fr);grid-template-rows:auto 1fr;column-gap:var(--pad);row-gap:24px;padding:var(--pad);color:var(--ink);scroll-margin-top:15px}
+#transporte-publico :focus-visible{outline:3px solid #ca5c13;outline-offset:3px}
+#rt-title{font-size:clamp(2.3rem,3.6vw,3.4rem);letter-spacing:-.05em;line-height:1.01;margin:13px 0 16px;text-wrap:balance}
+.rt-info p{color:#294948;font-size:1.02rem;line-height:1.48}
+.rt-info summary{font:bold 15px/1.4 Arial;color:var(--leaf);cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;margin-top:13px}
+.rt-info summary::-webkit-details-marker{display:none}
+.rt-info summary:before{content:'+';font:21px/1 Arial}
+.rt-info details[open] summary:before{content:'−'}
+.rt-info details p{font-size:15px;margin:10px 0 0}
+.rt-label,.rt-toolbar,.rt-playrow,#rt-readout,#rt-list button,.rt-toolbar span,.rt-toolbar label,#rt-play{display:flex;align-items:center;gap:10px}
+.rt-label,.rt-toolbar,#rt-readout{justify-content:space-between}
+.rt-label{font-size:15px;padding-bottom:10px}
+.rt-label span,.rt-note{font-size:13px;color:#476461}
+.rt-picker{min-width:0}
+#rt-list{display:grid;gap:5px}
+#rt-list button{text-align:left;padding:10px 12px;color:#234642;background:transparent;border-radius:9px;border:1px solid transparent;min-height:55px;gap:13px;font-size:15px;line-height:1.25}
+#rt-list button[aria-pressed="true"]{background:#fff;box-shadow:0 2px 4px #0b40330c;border-color:#cfdfd7;color:#0d353a}
+#rt-list button:hover{background:#ffffffbc}
+#rt-list button span{flex:1}
+#rt-list button i{display:block;width:14px;height:14px;flex-shrink:0;border-radius:50%;background:var(--dot);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--dot)}
+#rt-list button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--dot);border-color:white}
+#rt-list button em{display:block;font-size:13px;font-style:normal;font-weight:400;margin-top:2px;color:#496663}
+#rt-list button b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rt-select{display:none;width:100%;min-width:0;max-width:100%;font:600 15px Arial;color:#133d39;background:white;padding:12px 6px;border:1px solid #b3ccc0;border-radius:8px}
+.rt-demo{grid-area:1/2/3/3;background:white;border-radius:14px;min-width:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 2px 8px #0e382a0b;align-self:start;width:100%;position:sticky;top:12px}
+.rt-toolbar{padding:14px 20px;font-size:15px;font-weight:600}
+.rt-toolbar label{font-size:14px;gap:7px;cursor:pointer}
+.rt-toolbar input{width:17px;height:17px;margin:0;accent-color:var(--leaf);cursor:pointer}
+#rt-map{position:relative;overflow:hidden;background:#dfede8;isolation:isolate;height:clamp(396px,34vw,474px)}
+#rt-underlay,#rt-tiles,#rt-svg{position:absolute;inset:0;pointer-events:none}
+#rt-underlay{background:linear-gradient(#1b645010 1px,transparent 1px),linear-gradient(90deg,#1b645010 1px,transparent 1px),radial-gradient(ellipse at 62% 53%,#f6f9f3,#d7e9e4);background-size:32px 32px,32px 32px,cover}
+#rt-tiles{filter:saturate(.59) contrast(.90) brightness(1.05)}
+#rt-tiles img{display:block;position:absolute;max-width:none}
+#rt-zoom{position:absolute;right:12px;top:12px;display:grid;gap:2px;box-shadow:0 1px 8px #12323422;border-radius:8px}
+#rt-zoom button{background:#fff;color:var(--ink);width:38px;height:38px;border-radius:0;display:grid;place-items:center;padding:0;font-size:23px}
+#rt-zoom button:first-child{border-radius:8px 8px 0 0}
+#rt-zoom button:last-child{border-radius:0 0 8px 8px}
+#rt-zoom button:disabled{color:#9bafac}
+#rt-zoom button:hover:enabled{background:var(--paper)}
+#rt-map.rt-draggable{touch-action:none;cursor:grab}
+#rt-map.rt-dragging{cursor:grabbing}
+#rt-credit,#rt-status,#rt-scale{position:absolute;color:#183f40;font-size:11px;background:#fffffff2;line-height:1.4}
+#rt-credit,#rt-status{right:0;bottom:0;padding:2px 6px}
+#rt-scale{bottom:10px;left:12px;text-align:center;border:1px solid #315a59;border-top:0}
+.rt-player{padding:17px 19px 15px}
+#rt-readout{font-size:15px;font-weight:bold;line-height:1.35}
+#rt-readout b{white-space:nowrap;color:var(--route)}
+.rt-playrow{margin:14px 0;gap:14px}
+#rt-play{font-size:14px;gap:5px;padding:12px;justify-content:center;min-width:115px}
+#rt-progress{accent-color:var(--route);min-width:0;width:100%;margin:0;cursor:pointer;height:30px}
+#rt-km{font-size:14px;font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+.rt-note{line-height:1.4}
+@media(max-width:930px){
+ #transporte-publico{grid-template-columns:minmax(0,1fr);gap:18px}
+ .rt-demo{grid-area:auto;position:static}
+ .rt-info p{max-width:none}
+ #rt-list{display:none}
+ #rt-select{display:block}
+ #rt-map{height:clamp(300px,45vh,465px)}
+ .rt-label span{display:none}
+ .rt-label{padding-bottom:6px}
+ #rt-title{font-size:clamp(2.05rem,6.4vw,2.8rem)}
+}
+@media(max-width:580px){
+ #transporte-publico{--pad:13px;padding-top:22px;margin:22px 0 32px;gap:15px}
+ .rt-info,.rt-picker{padding-inline:3px}
+ .rt-info p{font-size:16px}
+ .rt-info small{letter-spacing:.45px;font-size:12px}
+ #rt-title{margin:9px 0 12px}
+ .rt-toolbar,.rt-player{padding:13px 12px}
+ .rt-toolbar,.rt-toolbar label{font-size:13px}
+ .rt-toolbar span,.rt-toolbar label{gap:5px}
+ #rt-select{font-size:14px}
+ #rt-play{min-width:0;padding:12px 10px;font-size:13px}
+ .rt-playrow{gap:8px;margin:10px 0}
+ #rt-km{font-size:13px;min-width:50px}
+ #rt-readout{font-size:14px}
+ .rt-note{font-size:12px}
+ #rt-zoom{top:8px;right:8px}
+ #rt-zoom button{width:34px;height:35px}
+ #rt-scale{left:6px;bottom:6px;font-size:10px}
+ #rt-credit{font-size:10px}
+}
+
+#rt-comparison{font-size:14px;line-height:1.4;color:#28544d;margin:8px 0 0;max-width:none}
+
+#rt-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;gap:3px;background:#dae8e0;border-radius:11px;margin-bottom:14px}
+#rt-groups button{min-height:40px;color:#234c46;font-size:14px;background:transparent;padding:8px 4px}
+#rt-groups button:hover{background:#f5faf7}
+#rt-groups button[aria-pressed=true]{color:white;background:#116754}
+#rt-fiction{position:absolute;top:12px;left:12px;padding:5px 10px;color:#753812;background:#fff3d4;border:1px solid #e4c48a;border-radius:6px;font-size:13px;font-weight:700;pointer-events:none}
+#transporte-publico .rt-info strong{color:var(--ink)}
+#rt-list button{padding-block:8px;min-height:48px}
+@media(max-width:380px){
+ #rt-groups button{font-size:13px}
+ #rt-fiction{top:6px;left:6px;padding:4px 7px;font-size:12px}
+ .rt-toolbar{gap:4px;padding-inline:9px}
+ .rt-toolbar>span>svg{display:none}
+}
+
+/* Ritmo */
+#ritmo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(26px,4vw,60px);align-items:center;padding:clamp(24px,3.2vw,43px);border-radius:18px;margin:0 0 42px;background:#e9edf5;color:#161d35;scroll-margin-top:15px}
+#ritmo :focus-visible{outline:3px solid #ffc270;outline-offset:3px}
+#ritmo small{color:#47537c}
+.rm-brand{display:flex;align-items:center;gap:14px;margin:14px 0 18px}
+#rm-title{font-size:clamp(2.8rem,4.5vw,4rem);margin:0}
+.rm-story p{color:#343f5c;max-width:56ch;font-size:1rem;line-height:1.5;margin:10px 0 0}
+.rm-story .rm-intro{font-size:clamp(1.14rem,1.5vw,1.35rem);line-height:1.35;color:#182039;letter-spacing:-.018em}
+.rm-story h4{font-size:1.35rem;line-height:1.15;margin:24px 0 0;letter-spacing:-.03em}
+.rm-demo{background:#161d35;border-radius:16px;padding:clamp(18px,2.3vw,32px);color:#f9fafc;min-width:0;box-shadow:0 8px 22px #161d3514}
+.rm-top,.rm-keys,.rm-main,#rm-sports,#rm-bars{display:flex;align-items:center}
+.rm-top{justify-content:space-between;gap:8px}
+.rm-top strong{font-size:1.13rem;letter-spacing:-.02em}
+.rm-top span{font:600 12px monospace;color:#d0fa76;letter-spacing:1px;text-transform:uppercase}
+#ritmo button{display:flex;justify-content:center;align-items:center;background:#303b59;color:#f7f9ff;font-size:14px;padding:11px 8px;min-height:42px}
+#ritmo button:enabled:hover{background:#435171}
+#ritmo button:disabled{opacity:.5;cursor:default}
+#rm-sports{gap:5px;padding:4px;background:#0e152b;border-radius:11px;margin-top:18px}
+#rm-sports button{flex:1;background:transparent;color:#c4cde2;min-height:38px}
+#rm-sports button[aria-pressed=true],#rm-sports button[aria-pressed=true]:hover{color:#fff;background:#374567;box-shadow:0 1px 4px #1117}
+.rm-main{gap:clamp(16px,2vw,32px);margin:25px 0;min-height:162px}
+.rm-clock{width:38%;max-width:176px;flex-shrink:0;position:relative}
+.rm-clock svg{display:block;transform:rotate(-90deg);fill:none;stroke-width:7;width:100%}
+.rm-clock>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+#rm-time{font:600 clamp(1.6rem,2.9vw,2.55rem)/1.1 Arial;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+#rm-unit{font-size:12px;color:#c3cde2;margin-top:3px}
+#rm-number{font-size:13px;color:#d0fa76;font-weight:bold}
+#rm-stage{letter-spacing:-.035em;line-height:1.12;font-size:clamp(1.25rem,1.8vw,1.6rem);margin:7px 0}
+#rm-effort{color:#ced7ec;font-size:15px;line-height:1.4}
+.rm-timeline .rm-top strong,.rm-top b{font-size:15px;font-weight:600}
+.rm-top b{white-space:nowrap}
+#rm-bars{gap:4px;margin:11px 0 8px}
+#rm-bars span{height:8px;border-radius:3px;background:#46516d}
+#rm-bars .done{background:#9cad8f}
+#rm-bars .now{background:#d0fa76}
+#rm-after{font-size:14px;color:#c7d2ec}
+.rm-keys{gap:8px;margin:20px 0 14px}
+#ritmo #rm-start{flex:1;color:#121a32;background:#d0fa76}
+#ritmo #rm-start:hover{background:#e3ffac}
+#ritmo #rm-skip{flex:1.25}
+#rm-reset{width:44px}
+#rm-reset svg{width:20px;height:20px}
+.rm-info{color:#b9c5de;font-size:13px;line-height:1.45}
+@media(max-width:990px){#ritmo{grid-template-columns:minmax(0,1fr);gap:22px}.rm-story p{max-width:none}.rm-main{justify-content:center}.rm-desc{width:50%}#rm-time{font-size:clamp(1.55rem,6vw,2.55rem)}}
+@media(max-width:580px){
+ #ritmo{padding:22px 13px 13px;margin-bottom:32px}.rm-story{padding:0 3px}.rm-brand svg{width:44px;height:44px}
+ .rm-story small{font-size:11px;letter-spacing:.35px}.rm-main{gap:12px;min-height:133px;margin:16px 0}
+ .rm-demo{padding:16px 12px}.rm-desc{flex:1;min-width:0}.rm-clock{width:36%}
+ #rm-stage{font-size:clamp(1rem,4.7vw,1.25rem);overflow-wrap:anywhere}
+ #rm-time{font-size:clamp(1.18rem,6.3vw,1.8rem)}
+ #rm-unit{font-size:10px}#rm-number{font-size:12px}#rm-effort,#rm-after{font-size:13px}
+ #ritmo button{font-size:13px;padding:8px 4px}.rm-keys{gap:5px}.rm-keys button{min-height:48px}
+ #rm-sports{gap:2px}.rm-top strong{font-size:16px}.rm-top span{font-size:11px}.rm-timeline .rm-top strong,.rm-top b{font-size:14px}
+ #ritmo #rm-skip{flex:1.5}.rm-info{font-size:12px}
+}
+
+
+/* Dos perfiles y accesos directos a los laboratorios */
+.cv-switch{display:inline-flex;align-items:center;gap:4px;background:#e4ebe5;border:1px solid #d3ded7;border-radius:10px;padding:4px;margin-top:24px;flex-wrap:wrap}
+.cv-switch a{color:#345650;text-decoration:none;font-weight:bold;font-size:14px;padding:9px 12px;border-radius:7px}
+.cv-switch a[aria-current="page"]{background:#113338;color:white}
+.cv-switch a:hover:not([aria-current="page"]){background:white;text-decoration:underline}
+.cv-switch a:focus-visible,.lab-actions a:focus-visible,.lab-actions button:focus-visible{outline:3px solid #b46627;outline-offset:3px}
+header .cv-switch + .btn{display:table;margin-top:16px}
+article button:after{content:none;display:none}
+.lab-actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:13px}
+.lab-actions button,.lab-actions a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:6px 0;border-bottom:1px solid #006d5d;font:600 15px/1.35 Arial;color:#006d5d;text-decoration:none;border-radius:0;background:transparent}
+.lab-actions a:hover,.lab-actions button:hover{color:#0d3336;border-color:#0d3336;text-decoration:none}
+.lab-actions a{gap:6px}
+.lab-actions a::after{content:"↗";font-size:17px}
+#trabajos .cv-group-title{font-size:clamp(1.55rem,2.6vw,2.2rem);letter-spacing:-.04em;margin:42px 0 18px}
+#trabajos .cv-group-title+#transporte-publico{margin-top:0}
+#trabajos .cv-group-title+#cards{margin-top:0}
+body.cv-docente #cards{margin-top:30px;margin-bottom:44px}
+body.cv-docente #taller-delta{margin-bottom:45px}
+@media(max-width:580px){.lab-actions{gap:10px 18px}.lab-actions button,.lab-actions a{font-size:14px}.cv-switch a{padding:8px 10px}}
+
+
+footer .contact-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 24px}footer .contact-links a{overflow-wrap:anywhere} @media(max-width:580px){footer{flex-direction:column;align-items:flex-start;gap:12px}footer .contact-links{justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:7px}}
+</style>
+<body class="cv-ingenieria"><nav><b>Ali Leandro</b><div><a href="#trabajos">Proyectos</a><a href="#perfil">Perfil</a><a href="#contacto">Contacto</a></div></nav>
+<main><header><div><small>Ingeniería en sistemas</small><h1>Cristhian Ali<br>Leandro Alvarez</h1><p>Desarrollo aplicaciones Android de movilidad y entrenamiento. También diseño modelos, simulaciones y herramientas interactivas para resolver problemas de matemáticas e ingeniería.</p><a class="btn" href="#trabajos">Explorar proyectos</a></div>
+<div class="hero"><div class="row"><small>Geometría interactiva</small><b>Puente peatonal</b></div><div id="bridge"></div><label>Posición del pilar<input id="slider" type="range" min="1" max="14" value="6"><strong id="pos"></strong></label></div></header>
+<section id="trabajos"><div class="row"><h2>Proyectos de ingeniería</h2></div><div id="transporte-publico" role="region" aria-labelledby="rt-title">
+  <div class="rt-info">
+    <small>Movilidad urbana · Tamaulipas</small>
+    <h3 id="rt-title">Rutas de transporte público</h3>
+    <p>Este mapa es solo un <strong>prototipo web</strong> para explorar rutas de Tampico y Altamira. <strong>Estoy trabajando en la versión para Android</strong> con Kotlin y Jetpack Compose.</p>
+    <details>
+      <summary>Cómo funciona el mapa en Android</summary>
+      <p>Guardo las coordenadas de cada ruta en un archivo CSV. Cuando el usuario elige un recorrido, la app une los puntos en Google Maps y marca el inicio y el final. También puede centrar el mapa en su ubicación.</p>
+    </details>
+  </div>
+  <div class="rt-picker">
+    <div id="rt-groups" role="group" aria-label="Tipo de rutas">
+      <button type="button" aria-pressed="true" aria-controls="rt-list rt-select">Originales (5)</button>
+      <button type="button" aria-pressed="false" aria-controls="rt-list rt-select">Ficticias (4)</button>
+    </div>
+    <div class="rt-label"><b>Elige un recorrido</b><span>Distancia aprox.</span></div>
+    <div id="rt-list" role="group" aria-label="Recorridos del prototipo"></div>
+    <select aria-label="Elige un recorrido" id="rt-select"></select>
+  </div>
+  <div class="rt-demo">
+    <div class="rt-toolbar">
+      <span><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12H20M8 15.5H10M14 15.5H16M7 19V22M17 19V22M9 6H15"/></svg>Prototipo web</span>
+      <label><input type="checkbox" id="rt-all"><span id="rt-total">Ver las 5 rutas</span></label>
+    </div>
+    <div id="rt-map" data-tiles="https://tile.openstreetmap.org" aria-label="Mapa del recorrido" role="group">
+      <div id="rt-underlay" aria-hidden="true"></div>
+      <div id="rt-tiles" aria-hidden="true"></div>
+      <svg id="rt-svg" role="img" aria-label="Trazo del recorrido seleccionado" width="100%" height="100%"></svg>
+      <span id="rt-fiction" hidden>Rutas ficticias</span>
+      <div id="rt-zoom">
+        <button type="button" id="rt-plus" title="Acercar" aria-label="Acercar mapa">+</button>
+        <button type="button" id="rt-minus" title="Alejar" aria-label="Alejar mapa">−</button>
+        <button type="button" id="rt-fit" title="Ver recorrido completo" aria-label="Ver recorrido completo"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <span id="rt-scale" aria-hidden="true"></span>
+      <a id="rt-credit" target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      <span id="rt-status" hidden>Vista del trazado</span>
+    </div>
+    <div class="rt-player">
+      <div id="rt-readout" aria-live="polite"></div>
+      <p id="rt-comparison" hidden></p>
+      <div class="rt-playrow">
+        <button type="button" id="rt-play" aria-label="Reproducir recorrido"><svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 2L18 10L5 18Z"/></svg><span>Recorrer</span></button>
+        <input aria-label="Avance del recorrido simulado" id="rt-progress" type="range" min="0" max="1000" step="1" value="0">
+        <span id="rt-km"></span>
+      </div>
+      <div id="rt-note" class="rt-note"></div>
+    </div>
+  </div>
+</div>
+<div id="ritmo" role="region" aria-labelledby="rm-title">
+  <div class="rm-story">
+    <small>Salud y actividad física · Android</small>
+    <div class="rm-brand">
+      <svg aria-hidden="true" width="52" height="52" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#d0fa76"/><path d="M6 24H15L20 11L27 37L32 24H42" stroke="#161d35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <h3 id="rm-title">Ritmo</h3>
+    </div>
+    <p class="rm-intro">Creé Ritmo para saber qué entrenar cada día y seguir la sesión sin tener que mirar el teléfono a cada rato.</p>
+    <p>La app para Android muestra la rutina del día en la pantalla de inicio. Puedo editar el calendario, usar un temporizador por bloques y anotar cómo me sentí al terminar.</p>
+    <h4>Hacia dónde va Ritmo</h4>
+    <p>Quiero que Ritmo compare lo que planeaste con lo que hiciste. Si tuviste menos tiempo o una sesión te costó más de lo esperado, la app te propondrá cómo reorganizar la semana. Tú decidirás qué cambios aceptar.</p>
+    <p>Estoy integrando Health Connect para importar, con tu permiso, actividades de otras apps compatibles. También podrás seguir registrándolas a mano, sin necesidad de un reloj.</p>
+  </div>
+  <div class="rm-demo" role="group" aria-label="Probar el modo enfoque de Ritmo">
+    <div class="rm-top"><strong>Modo enfoque</strong><span>Demo web</span></div>
+    <div id="rm-sports" role="group" aria-label="Sesión de ejemplo">
+      <button type="button" aria-pressed="true">Carrera</button>
+      <button type="button" aria-pressed="false">Fuerza</button>
+      <button type="button" aria-pressed="false">Bicicleta</button>
+    </div>
+    <div class="rm-main">
+      <div class="rm-clock">
+        <svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="72" stroke="#3a435b"/><circle id="rm-arc" cx="80" cy="80" r="72" pathLength="1" stroke-dasharray="1 1" stroke="#d0fa76" stroke-linecap="round"/></svg>
+        <div><span id="rm-time" role="timer"></span><span id="rm-unit">min · seg</span></div>
+      </div>
+      <div class="rm-desc" aria-live="polite" aria-atomic="true">
+        <div id="rm-number"></div>
+        <h4 id="rm-stage"></h4>
+        <p id="rm-effort"></p>
+      </div>
+    </div>
+    <div class="rm-timeline">
+      <div class="rm-top"><strong id="rm-name"></strong><b id="rm-total"></b></div>
+      <div id="rm-bars" aria-hidden="true"></div>
+      <div id="rm-after"></div>
+    </div>
+    <div class="rm-keys">
+      <button id="rm-reset" type="button" aria-label="Reiniciar sesión" title="Reiniciar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></button>
+      <button id="rm-start" type="button">Iniciar</button>
+      <button id="rm-skip" type="button">Siguiente bloque</button>
+    </div>
+    <div class="rm-info">Sesiones de ejemplo. Puedes saltar de un bloque a otro para probar el temporizador.</div>
+  </div>
+</div>
+<div id="taller-delta" aria-labelledby="td-name" role="region">
+  <div class="td-cover">
+    <div>
+      <small>Ingeniería en Procesos · Simulación</small>
+      <h3 id="td-name">Taller Delta</h3>
+      <p>Diseñé este proyecto para que mis estudiantes resolvieran un pedido de cuatro lotes de soportes metálicos. El cliente daba 24 minutos, el taller tardaba 25 y ya gastaba más de lo previsto. ¿Cómo entregar a tiempo y reducir gastos sin quedarse sin material?</p>
+      <a class="td-doc" href="Taller-Delta.pdf" target="_blank" rel="noopener">
+        <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 1H11L16 6V19H2Z M11 1V6H16 M5 10H13 M5 14H11"/></svg>
+        Ver informe completo <span>PDF · 2 páginas</span>
+      </a>
+    </div>
+    <table class="td-results">
+      <caption>Resultados de la simulación</caption>
+      <thead><tr><th scope="col">Indicador</th><th scope="col">Inicio</th><th scope="col">Final</th><th scope="col">Reducción</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Pedido</th><td>25 min</td><td>22 min</td><td>12 %</td></tr>
+        <tr><th scope="row">Gasto semanal</th><td>$11,850</td><td>$11,000</td><td>7.2 %</td></tr>
+        <tr><th scope="row">Reserva</th><td>100 kits</td><td>40 kits</td><td>60 %</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">El plan final ahorró <b>$850 MXN por semana</b>.</td></tr></tfoot>
+    </table>
+  </div>
+  <div class="td-steps" role="group" aria-label="Etapas de Taller Delta">
+    <button aria-pressed="true" aria-controls="td-stage">Producción</button>
+    <button aria-pressed="false" aria-controls="td-stage">Asignación</button>
+    <button aria-pressed="false" aria-controls="td-stage">Reparto</button>
+    <button aria-pressed="false" aria-controls="td-stage">Inventario</button>
+  </div>
+  <div id="td-stage">
+    <div class="td-story">
+      <small id="td-method"></small>
+      <h4 id="td-heading" aria-live="polite"></h4>
+      <p id="td-problem"></p>
+      <p id="td-solution"></p>
+    </div>
+    <div class="td-lab">
+      <div id="td-options"></div>
+      <div id="td-drawing"></div>
+      <output id="td-feedback" aria-live="polite"></output>
+    </div>
+    <div class="td-actions">
+      <span id="td-progress"></span>
+      <button id="td-next"></button>
+    </div>
+  </div>
+</div>
+<h3 class="cv-group-title">Laboratorios educativos</h3>
+<div class="grid" id="cards"></div></section>
+<section id="perfil"><h2>Perfil</h2><div><p>Soy egresado de Ingeniería en Sistemas Computacionales del ICEST. Imparto matemáticas en preparatoria y trabajo con grupos universitarios en cálculo, estática y administración de la producción.</p><p>En mis clases empiezo con una pregunta concreta. Después, los estudiantes modifican una variable, prueban su predicción y explican lo que cambia en la gráfica o en el modelo.</p><p>También he desarrollado sitios web, aplicaciones móviles y proyectos de robótica con Arduino.</p></div></section></main>
+<footer id="contacto"><b>Cristhian Ali Leandro Alvarez</b><div class="contact-links"><a href="mailto:cristhianali622@gmail.com">cristhianali622@gmail.com</a><a href="tel:+528331561467">833 156 1467</a></div></footer>
+<dialog id="demo" aria-labelledby="title"><div class="row"><h2 id="title"></h2><button aria-label="Cerrar" onclick="this.closest('dialog').close()">×</button></div><p id="question"></p><div id="art"></div><div id="control" class="controls"></div><output id="answer" aria-live="polite"></output><a id="original" target="_blank" rel="noopener">Ver laboratorio en Google Sites</a></dialog>
+<script>
+const $=s=>document.getElementById(s),fmt=n=>n.toLocaleString('es-MX',{maximumFractionDigits:2}),seq=n=>Array.from({length:n},(_,i)=>i)
+const line=(x,y,u,v,c,w=2,d='')=>'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>',label=(x,y,t,c='#14363c',size=22,align='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+align+'" font-family="Arial" font-weight="600">'+t+'</text>',dot=(x,y,c,r=6)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',svg=(bg,inside,h=260)=>'<svg viewBox="0 0 600 '+h+'" aria-hidden="true" style="background:'+bg+'">'+inside+'</svg>'
+function build(n){
+let x=78+28*n,y=292-15*n,g='#bff67e',a='#8ce6cd',s=''
+for(let i=0;i<25;i++)s+=line(i*28,0,i*28,355,'#235056',.8)+line(0,i*28,600,i*28,'#235056',.8)
+for(let i=0;i<9;i++)s+=line(50+i*48,302+i%3*6,118+i*48,302+i%3*6,'#42958a',2)
+s+=line(498,67,498,292,a,9)+line(498,292,78,292,a,2)+line(x,y,x,292,g,10)+line(x-14,291,x+14,291,g,6)+line(78,292,498,67,'#e7fff9',7)
+for(let i=0;i<15;i++){let k=78+28*i,l=292-15*i;s+=line(k,l,k,l-33,a)+line(k,l,k+28,l-48,a)+line(k,l-33,k+28,l-15,a)}
+s+=line(78,259,498,34,a,4)+line(498,34,498,67,a,3)+line(531,67,531,292,a,1,'6 4')+label(559,186,'8 m',a)+label(288,340,'15 m',a)+label(240,92,'17 m','#fff',24)+dot(x,y,g,8)+dot(x,y,'#0c383a',4)
+let side=n<9?1:-1;s+=line(x,y+17,x+side*28,y+17,g)+label(x+side*36,y+24,fmt(n*8/15)+' m',g,22,side>0?'start':'end')
+return svg('#0d353a',s,361)}
+function hero(){let n=+$('slider').value;$('bridge').innerHTML=build(n);$('pos').textContent=n+' m';$('slider').setAttribute('aria-valuetext',n+' metros, altura '+fmt(n*8/15)+' metros')}
+$('slider').oninput=hero;hero()
+const links=["https://sites.google.com/view/laboratorio-funcion-cuadratica/full-page-embed","https://sites.google.com/view/laboratoriodetalesypitgoras/full-page-embed"]
+const data=[
+['Funciones cuadráticas','Matemáticas · Bachillerato','Diseñé un laboratorio para relacionar los coeficientes de una función con el movimiento de su gráfica.','¿Qué pasa con el vértice cuando cambia h en y = (x − h)²?','Desplazamiento h',-3,3,1],
+['Tales y Pitágoras','Geometría · Bachillerato','Combiné la semejanza de triángulos y el cálculo de longitudes en el diseño de un puente peatonal.','El puente sube 8 m en 15 m de recorrido horizontal. ¿Qué altura necesita el pilar si lo movemos desde el inicio?','Posición en metros',1,14,6],
+['Treinta días de entrenamiento','Sucesiones · Bachillerato','Planteé dos planes ficticios para comparar el crecimiento lineal y el exponencial, tanto diario como acumulado.','Ambos planes empiezan en 1 km. Uno suma 200 m al día y el otro crece un 10 % diario. ¿Cuándo supera el segundo al primero?','Día',1,30,30],
+['Logística de planta','Ingeniería en Procesos · Universidad','Preparé el caso simulado AeroMetal para comparar tres formas de distribuir la producción de tres líneas entre cuatro destinos.','¿Cuánto cambia el costo semanal de traslado al elegir otra asignación inicial? Selecciona un método para compararlo con la esquina noroeste.','',0,2,2]]
+const methods=['Esquina noroeste','Costo mínimo','Vogel'],cost=[5030,4160,4030]
+function render(i,n,preview=false){
+let s='',r='',bg='#deebe9',ink='#123b3f',c='#017567',red='#bf4627'
+if(i==0){
+for(let k=0;k<24;k++)s+=line(k*26,0,k*26,260,'#c1dad5',1)+line(0,k*26,600,k*26,'#c1dad5',1)
+s+=line(0,208,600,208,ink)+line(286,0,286,260,ink)
+for(let k=-5;k<6;k++)s+=label(286+52*k,235,k,ink,17)
+for(let h of [0,n]){let x=286+h*52;s+='<path d="M'+(x-156)+' -26 q156 468 312 0" fill="none" stroke="'+(h===n?c:'#74ada9')+'" stroke-width="5" stroke-dasharray="'+(h===n?'none':'9 8')+'"/>'}
+s+=dot(286+52*n,208,red,8)+label(286+52*n,176,'('+n+', 0)');r='Vértice en ('+n+', 0). '+(n===0?'La gráfica coincide con y = x².':'La parábola se desplaza '+Math.abs(n)+(Math.abs(n)==1?' unidad':' unidades')+' a la '+(n>0?'derecha':'izquierda')+' sin cambiar su abertura.')}
+if(i==1){
+bg='#e6e4fb';let x=110+n*24,y=220-192*n/15;s='<path d="M110 220H470V28Z" fill="#bbb8ee" stroke="#353376" stroke-width="4"/><path d="M110 220H'+x+'V'+y+'Z" fill="#7062d4"/>'+line(x,y,x,220,'#241e5b',6)+dot(x,y,'#fafafa')+label(505,130,'8 m')+label(290,250,'15 m')+label(x-12,y-16,fmt(8*n/15)+' m',ink,22,'end')+label(380,192,'')
+r='Tales da una altura de 8 × '+n+' / 15 ≈ '+fmt(8*n/15)+' m. La longitud inclinada permanece en √(8² + 15²) = 17 m por Pitágoras.'}
+if(i==2){
+bg='#f8e8d8';let a=1+.2*(n-1),b=1.1**(n-1),x=k=>54+16*k,y=v=>218-v*12
+for(let k=0;k<4;k++)s+=line(54,y(k*5),530,y(k*5),'#dbc6b5',1)+label(28,y(k*5)+6,k*5,ink,17)
+s+=label(54,246,'Día 1',ink,18,'start')+label(518,246,'Día 30',ink,18,'end')+label(74,39,'+200 m',c,22,'start')+label(190,39,'+10 %',red,22,'start')
+for(let k=0;k<29;k++)s+=line(x(k),y(1+.2*k),x(k+1),y(1.2+.2*k),c,5)+line(x(k),y(1.1**k),x(k+1),y(1.1**(k+1)),red,5)
+s+=line(x(n-1),15,x(n-1),218,ink,1,'5 4')+dot(x(n-1),y(a),c,8)+dot(x(n-1),y(b),red,7)
+r='Día '+n+' · Aumento fijo: '+fmt(a)+' km del día y '+fmt(n*(1+a)/2)+' km acumulados. Aumento porcentual: '+fmt(b)+' km del día y '+fmt(10*(1.1**n-1))+' km acumulados. El segundo plan supera al primero en distancia diaria el día 16.'}
+if(i==3){
+bg='#e4efce';for(let k=0;k<3;k++){let y=45+72*k;s+=label(28,y,methods[k],ink,20,'start')+label(570,y,'$'+fmt(cost[k]),ink,21,'end')+line(28,y+22,28+cost[k]*.108,y+22,k===n?'#096054':'#a3bc89',21)}
+r=methods[n]+' · $'+fmt(cost[n])+' USD por semana. '+(n?'Reducción de $'+fmt(cost[0]-cost[n])+' USD ('+fmt(100*(cost[0]-cost[n])/cost[0])+' %) frente al punto de partida.':'Este es el punto de partida de la comparación.')+' Son soluciones iniciales de un ejercicio, sin garantía de costo óptimo.'}
+if(!preview){$('answer').textContent=r;$('art').innerHTML=svg(bg,s)}
+return svg(bg,s)}
+function openDemo(i){let [t,,desc,q,l,min,max,n]=data[i];$('title').textContent=t;$('question').textContent=q;$('original').hidden=i>1;$('original').style.display=i>1?'none':'inline-block';if(i<2)$('original').href=links[i]
+let box=$('control');if(i<3){box.innerHTML='<label for="range">'+l+'</label><input id="range" type="range" min="'+min+'" max="'+max+'" value="'+n+'"><b id="val">'+n+'</b>';$('range').oninput=e=>{let v=+e.target.value;$('val').textContent=v;render(i,v)}}else{box.innerHTML=methods.map((name,j)=>'<button aria-pressed="'+(j==n)+'">'+name+'</button>').join('');[...box.children].forEach((b,j)=>b.onclick=()=>{for(let btn of box.children)btn.setAttribute('aria-pressed',btn===b);render(i,j)})}
+render(i,n);$('demo').showModal();$('demo').scrollTop=0}
+$('cards').innerHTML=data.map(([title,tag,desc,,,,,n],i)=>'<article>'+render(i,n,true)+'<small>'+tag+'</small><h3>'+title+'</h3><p>'+desc+'</p><div class="lab-actions"><button aria-label="Explorar '+title+'" onclick="openDemo('+i+')">'+['Probar gráfica','Mover el pilar','Comparar planes','Comparar métodos'][i]+'</button>'+(links[i]?'<a href="'+links[i]+'" target="_blank" rel="noopener" aria-label="Ver laboratorio de '+title+' en Google Sites">Ver laboratorio en Google Sites</a>':'')+'</div></article>').join('')
+</script>
+<script>
+// Taller Delta. Los tiempos proceden de los diagramas del informe.
+(()=>{
+  const root=document.getElementById('taller-delta');
+  const el=id=>root.querySelector('#td-'+id);
+  const steps=Array.from(root.querySelectorAll('.td-steps button'));
+  const options=el('options'),drawing=el('drawing'),feedback=el('feedback');
+  const stages=[
+    ['Regla de Johnson','Tres minutos menos al cambiar el orden',
+      'Cada lote pasaba por corte y después por acabado. En el orden de llegada, la segunda máquina esperaba cuatro minutos por A y uno más por B.',
+      'Mis estudiantes colocaron C primero porque solo requería dos minutos de corte. Con la secuencia C, A, D, B, el acabado siguió sin pausas y el pedido salió dos minutos antes del plazo.'],
+    ['Método húngaro','Un técnico, dos tareas en competencia',
+      'El mismo técnico ofrecía el menor costo para preparar las plantillas y el calibre. Como solo podía asumir una tarea, elegir el precio más bajo en cada columna no resolvía el problema.',
+      'Los equipos compararon asignaciones completas. El técnico se quedó con las plantillas y sus dos compañeros se repartieron el calibre y el herramental. El costo de preparación bajó un 26.9 %.'],
+    ['Método MODI','Los mismos 40 kits, con menos flete',
+      'El reparto cubría la demanda, pero el proveedor 1 cobraba menos por surtir al Norte y el proveedor 2 por surtir al taller.',
+      'Cada proveedor cambió el destino de cinco kits. El Sur siguió recibiendo diez. Los equipos comprobaron con MODI que la nueva distribución minimizaba el costo de transporte.'],
+    ['Control de inventarios','¿Cuánta reserva protege dos jornadas?',
+      'El taller consumía 20 kits al día y guardaba 100. El encargado propuso bajar a 30. Pedí a los equipos que simularan dos días completos sin recibir material.',
+      'Los 30 kits se agotaban a mitad del segundo día. Faltaban diez para terminarlo. Los equipos eligieron 40 y explicaron cuándo pedirían un envío de respaldo si el retraso continuaba.']
+  ];
+  let stage=0;
+  const format=n=>n.toLocaleString('es-MX',{maximumFractionDigits:1});
+  function note(message,alert=false){
+    feedback.textContent=message;
+    feedback.classList.toggle('warn',alert);
+  }
+  function graphic(content,animate=true){
+    drawing.innerHTML='<div'+(animate?' class="td-motion"':'')+'>'+content+'</div>';
+  }
+  function toggle(labels,current,show){
+    const buttons=labels.map((name,index)=>{
+      const btn=document.createElement('button');
+      btn.type='button';btn.textContent=name;btn.addEventListener('click',()=>{mark(index);show(index)});
+      options.append(btn);return btn;
+    });
+    function mark(value){buttons.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(k===value)))}
+    mark(current);return mark;
+  }
+  const times={A:[4,7],B:[8,3],C:[2,6],D:[5,4]};
+  const activeTime=Object.values(times).reduce((sum,item)=>sum+item[1],0);
+  const tint={A:['#184660','white'],B:['#197267','white'],C:['#8fd8c7','#10383c'],D:['#b6d0e7','#15334a']};
+  function schedule(order){
+    let cut=0,end=0;
+    const tracks=[[],[]];
+    for(const lot of order){
+      const [first,second]=times[lot];
+      tracks[0].push({lot,start:cut,length:first});
+      cut+=first;
+      const start=Math.max(cut,end);
+      tracks[1].push({lot,start,length:second});
+      end=start+second;
+    }
+    return {tracks,end,wait:end-activeTime};
+  }
+  function permutations(s){return !s?['']:[...s].flatMap(c=>permutations(s.replace(c,'')).map(suffix=>c+suffix))}
+  function production(){
+    const orders=['ABCD','CADB'];
+    const mark=toggle(['Orden inicial','Plan final'],0,i=>{select.value='';select.classList.remove('custom');plot(orders[i])});
+    const select=document.createElement('select');
+    select.setAttribute('aria-label','Probar otro orden de los cuatro lotes');
+    select.innerHTML='<option value="" disabled selected>Probar otro orden</option>'+permutations('ABCD').filter(s=>!orders.includes(s)).map(s=>'<option value="'+s+'">'+[...s].join(' · ')+'</option>').join('');
+    select.addEventListener('change',()=>{mark(-1);select.classList.add('custom');plot(select.value)});
+    options.append(select);
+    function plot(order){
+      const {tracks,end,wait}=schedule(order),limit=end<=25?25:30;
+      let html='<div class="td-chart-title"><strong>'+[...order].join(' · ')+' &nbsp; '+end+' min</strong><span>Plazo de entrega: 24 min</span></div>';
+      for(const [i,row] of tracks.entries()){
+        html+='<div class="td-track"><span>'+['Corte','Acabado'][i]+'</span><div class="td-strip" style="--deadline:'+2400/limit+'%">';
+        for(const {lot,start,length} of row){
+          const [bg,color]=tint[lot];
+          html+='<b title="Lote '+lot+', del minuto '+start+' al '+(start+length)+'" style="left:'+start*100/limit+'%;width:'+length*100/limit+'%;background:'+bg+';color:'+color+'">'+lot+'</b>';
+        }
+        html+='</div></div>';
+      }
+      html+='<div class="td-scale"><div></div><div>';
+      for(let t=0;t<=limit;t+=5)html+='<span style="left:'+t*100/limit+'%">'+t+'</span>';
+      graphic(html+'</div></div><div class="td-legend"><span><b></b>Sin actividad</span><span>Minutos desde el inicio</span></div>');
+      const diff=Math.abs(24-end);
+      const status=end===24?'Justo a tiempo.':diff+' minuto'+(diff===1?'':'s')+(end<24?' de margen.':' de retraso.');
+      const match=order==='CDAB'?'Este orden iguala los 22 min del plan final. ':'';
+      note(match+status+' La máquina de acabado espera '+wait+' min y trabaja el '+format(100*activeTime/end)+' % del tiempo del pedido.',end>24);
+    }
+    plot(orders[0]);
+  }
+  function assignment(){
+    function plot(i){
+      const tags=['Asignación inicial','Asignación final'];
+      const bars=[100,73.1].map((v,k)=>'<div class="td-cost-row"><span>'+tags[k]+'</span><b>'+v+' %</b></div><div class="td-bar '+(i===k?'active':'')+'"><i style="width:'+v+'%"></i></div>').join('');
+      graphic('<div class="td-chart-title"><strong>Costo de preparación</strong></div>'+bars+'<div class="td-legend">Base de comparación · Costo inicial de preparación = 100 %</div>');
+      note(i?'De cada $100 de preparación, el taller pasó a gastar $73.10. El ahorro fue de $26.90 por cada $100.':'Había tres tareas y tres técnicos. Asignar las dos tareas más baratas al mismo técnico dejaba una de ellas sin atender.');
+    }
+    toggle(['Plan inicial','Método húngaro'],1,plot);plot(1);
+  }
+  function shipping(){
+    function plot(final){
+      // Cada kit ocupa cuatro unidades de espesor en todas las rutas.
+      const flow=final?[[10,15,0],[0,5,10]]:[[5,20,0],[5,0,10]];
+      const sources=[28,154],dest=[11,80,189],colors=['#137166','#315f96'];
+      let bands='',numbers='',labels='';
+      flow.forEach((row,p)=>row.forEach((kits,q)=>{
+        if(!kits)return;
+        const h=kits*4,sy=sources[p],ty=dest[q];
+        sources[p]+=h;dest[q]+=h;
+        bands+='<path d="M102 '+sy+' C210 '+sy+' 238 '+ty+' 346 '+ty+' v'+h+' C238 '+(ty+h)+' 210 '+(sy+h)+' 102 '+(sy+h)+' Z" fill="'+colors[p]+'" fill-opacity=".38" stroke="white" stroke-width="1.3"/>';
+        const x=p?284:164,f=p ? 0.87 : 0.13,y=sy*(1-f)+ty*f+h/2;
+        numbers+='<rect x="'+(x-16)+'" y="'+(y-11)+'" width="32" height="22" rx="6" fill="'+colors[p]+'"/><text x="'+x+'" y="'+(y+6)+'" font-size="17" fill="white">'+kits+'</text>';
+      }));
+      [[28,25],[154,15]].forEach(([y,k],j)=>{
+        labels+='<rect x="95" y="'+y+'" width="7" height="'+4*k+'" fill="'+colors[j]+'"/><text x="42" y="'+(y+2*k-3)+'">Prov. '+(j+1)+'</text><text x="42" y="'+(y+2*k+19)+'">'+k+' kits</text>';
+      });
+      [[11,10,'Norte'],[80,20,'Taller'],[189,10,'Sur']].forEach(([y,k,name])=>{
+        labels+='<rect x="346" y="'+y+'" width="7" height="'+4*k+'" fill="#153d42"/><text x="403" y="'+(y+2*k-3)+'">'+name+'</text><text x="403" y="'+(y+2*k+19)+'">'+k+' kits</text>';
+      });
+      const alt=final?'Proveedor 1 envía 10 al Norte y 15 al taller. Proveedor 2 envía 5 al taller y 10 al Sur.':'Proveedor 1 envía 5 al Norte y 20 al taller. Proveedor 2 envía 5 al Norte y 10 al Sur.';
+      graphic('<div class="td-route-head"><span>Oferta diaria</span><span>Demanda diaria</span></div><svg role="img" aria-label="'+alt+'" viewBox="0 0 448 240" fill="#12383b" text-anchor="middle" font-size="19" font-weight="600">'+bands+labels+numbers+'</svg><div class="td-legend">Cada franja muestra cuántos kits viajan por esa ruta.</div>');
+      note(final?'El flete bajó un 12 %. Con el ahorro en preparación, el gasto semanal pasó de $11,850 a $11,000 MXN.':'Cinco kits del proveedor 2 viajaban al Norte. Intercambiar su destino con cinco del proveedor 1 redujo el flete.');
+    }
+    toggle(['Reparto inicial','Reparto final'],1,plot);plot(1);
+  }
+  function inventory(){
+    const sizes=[100,30,40];
+    const mark=toggle(['Inicio · 100','Propuesta · 30','Final · 40'],2,i=>{input.value=sizes[i];plot(sizes[i])});
+    const label=document.createElement('label');
+    label.className='td-stock';
+    label.innerHTML='Reserva <input type="range" min="0" max="100" step="5" value="40" aria-label="Reserva de kits"><b>40 kits</b>';
+    options.append(label);
+    const input=label.querySelector('input');
+    input.addEventListener('input',()=>{const n=+input.value;mark(sizes.indexOf(n));plot(n,false)});
+    function plot(n,animate=true){
+      label.querySelector('b').textContent=n+' kits';
+      input.setAttribute('aria-valuetext',n+' kits');
+      const left=n-40,days=n/20;
+      let rows='';
+      for(const d of [0,1,2]){
+        const stock=n-d*20;
+        const status=stock>=0?stock+' kits disponibles':'Faltan '+(-stock)+' kits';
+        rows+='<div class="td-cost-row"><span>'+['Inicio','Cierre del día 1','Cierre del día 2'][d]+'</span><b>'+status+'</b></div><div class="td-bar"><i style="width:'+Math.abs(stock)+'%;background:'+(stock<0?'#c25c32':'#197267')+'"></i></div>';
+      }
+      graphic(rows+'<div class="td-legend">Consumo del taller · 20 kits diarios sin reabastecimiento</div>',animate);
+      note(left<0?'La reserva dura '+days.toLocaleString('es-MX',{maximumFractionDigits:2})+(days===1?' día.':' días.')+' Se necesita un envío urgente de '+(-left)+' kits para completar las dos jornadas.':left===0?'La reserva cubre exactamente dos jornadas con 60 % menos inventario. Si el retraso continúa, hace falta otro envío.':'Tras dos días quedan '+left+' kits. Para cubrir solo esas dos jornadas, basta con 40.',left<0);
+    }
+    plot(40);
+  }
+  const demos=[production,assignment,shipping,inventory];
+  function change(i){
+    stage=i;
+    steps.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+    ['method','heading','problem','solution'].forEach((id,k)=>el(id).textContent=stages[i][k]);
+    options.replaceChildren();
+    el('progress').textContent='Etapa '+(i+1)+' de 4';
+    el('next').textContent=i===3?'Volver al inicio':'Siguiente · '+steps[i+1].textContent;
+    demos[i]();
+  }
+  steps.forEach((btn,i)=>btn.addEventListener('click',()=>change(i)));
+  el('next').addEventListener('click',()=>{
+    change((stage+1)%steps.length);
+    steps[stage].focus({preventScroll:true});
+    const bar=root.querySelector('.td-steps');
+    if(bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:'start'});
+  });
+  change(0);
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const tracks=[{"name":"Tampico – Altamira","via":"Por la UAT","color":"#2853d5","start":"Tampico","end":"Altamira","track":"}|qfCldhtQAE@KDCBCD?F@F@BBB@?@??@B@B@DBF@F?F?DAFCHCHEJELELELEJCHCFAHEHCHCHEHENENGNIRGPGPEPGNGNCJCD???????BA@?@????EFEBK?OGOKQIUKQIQGIEIEGACAAACCGG?KDQHODO@KDIBIBGDGDG@IBG@G@C@?????@EBGDMHMFQHSFUDQBMFKBGBEBE@G?C?A????????????AG?A??????A@AA?@????ACCAIEMEMGQGSIQGOGOGOIQGOIQGSKWMWMWKSIUIUKSIOGGEA?????????????????????????????????????????????????????C?IAKGMEI?IDGNIVGVGVIXIZIZKXM\\MZIVEN?B@A????????@@AFELCLITOXO\\O^O\\M\\KXIXKVM\\K\\O`@M\\O`@M`@O`@M`@M^M\\I\\KZIRGRMPQN]?[?Y?Q@G?A???????????????????????BCI@K?M?O?UAUC[?]@_@@]D[@[@UBM?K@KBE@C@??????????CBM@UB[@_@Ba@Jg@Nm@Pq@Ps@Tu@Ts@Vu@Rs@Tu@Ru@Tu@Rq@Tq@Po@Rm@Tm@Nk@Ng@La@F_@Ha@Ng@Nk@Pq@No@Po@Ro@Nq@Rs@Pk@Na@JYJQFGBCB?A????????????????????????????????????IBMBSDWHYHYJ]H_@Jc@Ja@Le@Jg@Jg@Lg@Ng@Ni@Ni@Pk@Pi@Pi@Ni@Ne@Ne@Ne@Pe@Nc@Pe@Ne@Ne@Ni@Rk@Ro@To@To@To@Tk@Rm@Rk@Pg@Pa@N[LYJSJMDM?MQIYI]K]Ka@I_@GYIYGWIYI]I_@K[GUEOEKGIOAQFULULYJYHWHKDC@A?A?????A?G?KGIMGUGWGQCIACAECKCOEQGQEOAE@@?@?????@???C????????????????????EC?ECMAMAQ?W?WAQEOCGG@OBS@SBS?I?IAM?O?QBS@S?Q?S?S?Q@S?U?Y@Y?W?U@S@M?O?QAU@Y@SBY?Q?OAQ@WA]?[?Y?U?G?A???????????A?G?M@O?Q@S?W?U@S?M?E?????????????C?A?CAG@GAG@I?I?I@M@O?Q?S?U?U?W?W?U?Y?WCWGYE]E]E_@Ca@Ec@Ea@E_@E]IYEYGWESCOAICC???A??AA?E?IAMCMCIKGWGYI[EUCMAEAGCKCQESEUGYIYGYGYGYG[I[G[IYGUCMAC???AAA?A?????????CCIIKOGQCU?S@W@Y?[?]?_@?a@@a@@]?a@?[BSJKRGVC\\E\\C`@E\\CZCZAVCPMJSBYAYC_@Ac@Ac@?a@?a@?a@?]A]C[CSCIAEA????A???@?A?????????????????@?????????????A?ICOCOEQEWGYG[I[G]I]G[IYI[K_@Oa@Oc@Sa@Qc@Q_@S]OUKGA@???AAEAIEMEOGOISISKWOUMWQWOWOQIGE????????AAGEKGMGOKSKUKUKUKQKMGGECAA???????????????????????C?IEMGQGQIUIUKUGUKUKYM[M]M]O_@O[M[KWKYK[M[MYI[M[O_@O_@Oc@O_@Oa@Mc@O_@M_@Kc@Kc@Ia@Ia@Ia@G_@G_@I_@I[GUGMCA?CAEAG?KCICGAAAA???????????????????????????????CAMAOASEUGWEYG[EYE]G]G_@IYII?????AAIAMCQESCWEYG]I[G[G[G[I]I]M]I[K]K[I_@K]K]I]K_@K[KOEEAA?AAKCOGSGUIYIYKSKIC??????CAKCSEUG[I[I_@Kc@Mg@Oe@Oe@Oc@Oa@Ma@Ma@K]K]IYISIOGEA????@???????GAIEIEQESCWCQEMEEAAAA???????????A?CAIGGOEQ@WHUPURSRWRWHSASMOQGWHULUL[N]R_@Pa@T_@T_@V_@V_@Z]`@]f@Ul@Wn@Un@Wr@Up@Wr@Yr@Ur@Yp@Yl@a@h@a@f@a@f@a@f@a@f@_@f@a@d@_@d@a@f@a@f@a@f@a@f@c@h@a@h@c@h@c@h@e@f@e@d@i@b@i@`@i@b@k@d@m@b@k@b@i@`@k@d@k@b@k@d@k@d@k@b@m@f@k@d@m@h@k@j@i@n@g@n@c@r@a@p@a@p@a@n@a@n@c@p@c@p@c@r@c@p@a@p@c@n@_@f@W^MRC@@?@?????????????????????????ABINMPMPOTQTQXUZW^[\\_@Z_@\\a@\\e@^e@d@g@b@e@b@e@b@i@d@g@d@i@`@e@d@g@d@g@b@e@^g@^a@Zg@Vg@Vi@Vi@Zk@Zk@Zi@Xi@Xk@Zm@Zo@\\m@Zm@Zo@\\o@Zq@\\m@\\i@V_@R[PUNMFA@@A????A@IDMDMHQJULWLWL[R[T_@Ra@Rc@T_@R_@P_@R]R[Ta@Ve@Xi@Ze@Zi@Xk@Zk@Zi@Zi@Xe@X_@PYJSLIFA???CDKDQHSJWNYN]NYNQLIB@??ACBKFQHSL[N[P]Rc@Tc@Tc@Ve@Vc@Xe@Vg@Ve@Ta@NWFGBB@????@BIBQFOFODMDIBKDG@G@G@?A???????????AG@MBOBQ@WDYBYBYBUBQ?I@K@KEM@S@W?_@C[E_@G]Ge@Ie@Kc@Ka@IWIWEYG[I[GWGOCOEMAMCKEMCIAA?@@??ICOEUGYG[Ea@I_@Ke@Mg@Kg@Mg@Ke@Ke@I_@I_@K]GWGYE[I_@G[K[EWISEYEYG]I]I[IWGWEYG_@I_@K_@I]Ia@Ie@Ke@Kg@Ke@Kc@Kc@Ke@Ig@Kg@Ic@Ke@Kg@Kc@Ka@I]KOEIEA?@@????????????????????????????E?MCQESG]G]I]G]I_@I_@Kc@Gc@Ki@Ki@Kk@Oi@Ki@Oe@Kg@Kc@Mg@Kg@Mk@Kk@Ki@Ma@Ia@Ke@Ki@Mi@Km@Mi@Mi@Ki@Ki@Kc@Kc@Ic@Ig@Im@Mo@Mq@Oq@Mu@Os@Ou@Qs@Sy@Q}@Su@Qs@Om@Qi@Oi@Mc@K_@IYIWEOEICCA@A????????????????????????????C@A?C?KCOCQGYG]G_@Ia@Ka@Ic@Kc@Ic@Ki@Kg@Mi@Kg@Mg@Kg@Mk@Kk@Io@Kq@Is@Gs@Gw@Ey@Gy@Gy@E{@Gw@I{@K{@G}@E}@@y@Hu@Ls@Pq@Pq@Lm@Lg@Lc@JYFQDIDAA?A??????????????????AAI?OBSDWAYA]B[NWRUNYHYD_@Fa@Je@Jg@Lm@Jk@Ni@Lk@Lk@Lm@Lo@Ns@Ns@Pu@Nw@Py@P}@R}@P_AR}@RaAPaARcAV_AX{@^{@f@q@l@q@j@m@h@i@d@c@^YXOPIHC@?@CBEBCBKHMJQPSPWVWT[Z[Z_@`@]`@a@b@a@j@_@j@e@h@_@j@a@p@]t@_@v@a@x@]z@_@|@a@~@a@~@_@`Aa@~@a@|@e@z@o@z@q@z@i@t@q@x@m@x@i@x@i@r@_@h@]d@a@`@Y\\QTMNQTAL?B@B?@C@ADA@????????????????????????????????????A?GFKLKNMLQPQNQRUTYZ[V_@X_@Z_@\\a@Z_@\\a@\\c@^_@\\a@^a@\\]Z_@Z_@\\]Z[X[V[VYV[X]X[X[XYXWTSNOLCD@A@?@???????????????????????????????????????????????????????????????????????????????GDOLOLONMJMLOLQPUTYV[Z_@X]Z_@\\_@Za@\\a@^c@^c@b@e@`@e@b@g@b@g@d@g@d@e@d@i@b@g@f@k@d@i@f@m@h@m@h@o@h@o@j@o@j@o@j@o@j@o@j@o@j@o@j@q@j@q@j@q@l@o@j@q@j@o@l@s@l@s@j@s@j@o@j@m@j@m@l@m@l@k@l@k@h@i@f@k@b@q@\\s@Zu@Xs@Vw@Xw@Vs@\\u@\\w@b@w@d@u@d@q@h@q@j@m@l@k@n@k@p@g@p@e@t@e@r@a@x@]z@]z@[z@[z@[z@_@x@c@v@e@t@g@r@i@n@m@j@k@h@g@f@g@f@e@b@_@b@_@`@]b@c@d@e@b@e@f@a@`@[XUTMLGFCB@@???????????????????A?????????@?????????????????@??A??@A??@CDIHKLQPSRUT[T]X_@Z[\\[Z]\\[ZYZUVONGFA@??@??@??????A@CBEDIJMLSRWTWX[\\_@\\a@`@a@b@a@`@c@b@a@`@a@b@c@b@e@d@e@d@g@h@g@h@k@j@m@n@m@n@q@p@q@p@o@p@q@p@m@l@o@l@m@l@o@n@o@l@m@n@k@l@i@j@g@j@g@f@g@h@i@h@i@h@i@h@g@f@m@b@k@^o@Xq@Vq@Ro@Vk@Xg@`@a@`@_@`@Y^U\\QXMVKRGRENCNCNCNCPAPAP?R?P?P@RBP@N@LBN@N@LBNBRBXB`@D`@@b@?f@Cd@Cf@Ed@Ed@Gd@Gd@Gd@Eb@G`@G`@G`@E^E\\EZC\\EXCXEXCVCRCRCTCPAJAF?BAD?BADAFAF?FAHAHCHEPEPITGRIPGRGRMXOXQXOVUZY\\[X[\\[\\a@Z]Z[ZYXYXSRGH??@A??????????????????????C@GHMLQNSRQPSTQPSRWTYVUVWVW\\W\\W\\U`@Od@Md@Ib@ET@F?A?A?????????????????????????????@?HCRARAVAZEZAVAPEH?A???D?JANAVEXE\\E\\E\\E\\E^Ed@Gf@Gj@Eh@Gb@Kb@U^YZ]V_@N]FWDQBG@?A?@?????????????????A??@?????A?E@I@M?Q?Y?[C_@Cc@Ca@C_@Aa@Ca@Ac@Cg@Cg@Cg@Ce@Ce@Ce@Cc@E_@Ca@Cc@Cc@Ai@Cg@Ci@Cm@Em@Co@Co@Eq@Em@Ei@A]CWAYCUAO?EAE?E?????C?MAQASAWAUAWAYCWAUAW?WAY?W?Y@[@_@@a@Bc@Fa@Da@Hc@He@Jc@Le@Pc@Nc@Nc@Ne@Pg@Pc@Ne@Lc@Ne@Lc@Nc@Nc@La@L]L]JSFIBEBGBODSFWHYJYJ[HYJ[HYH_@Le@Pe@Nk@Ri@Pg@Pe@Ne@Ra@N]J[JYHYJWHQFMBEBCBCD?HFDH?HEFGJEJEFE@?????????????????????????????????????","n":2105},{"name":"Tampico – Altamira","via":"Por Av. Hidalgo","color":"#a43579","start":"Altamira","end":"Tampico","track":"}mxgC||wtQXM`@O^M^O\\O\\K`@KZK\\KXKVIRIPGXI^IPITGTITIVIVIVIZMXIZIZKZKZK\\IZK\\KXITERGVIXK`@OTITKZIVIXKVKXIVIVGVITCPCTEPCRCXEPCRCVAX?ZA^?b@A`@@`@@^@\\B\\BV?ZBR@d@DX@X@\\@`@Bb@B`@@d@Bb@@d@Db@@d@Bd@Bb@B`@Bd@Bb@@b@Bb@Bd@Bf@Bb@Bh@Bf@Bh@Bf@Bh@Bd@@\\@R@b@B`@B^D\\DNDRAXA`@?PAR?`@ERCPCZEVONQLM`@i@JSFQHWFYFe@Be@DSDU@]B_@DU@[BQ?U@SDWD]D_@Dg@@SF_@@SB[BSDW@YBYHa@Nc@P_@NYNMJOJWL_@PQPOPOPSRSVSTQNKTYNORSTUXYXYNQLOLOTUZWNQTSTUTUPSLKTUVYNQNSLOJMPa@JUL[N]Lc@Jk@Ji@Hk@Fu@Hw@Jw@J{@J}@J{@Fy@Ju@Hs@Jq@Fu@Js@Hs@Fo@Hg@Dc@DYFWB_@Dg@BYF]Lc@Nc@T_@X_@Z_@^Yb@Wh@Wj@Sn@Mr@Wl@_@`A{@h@q@d@s@^y@X}@V}@VaA\\_A`@_Ah@y@r@s@r@s@t@s@r@w@r@w@t@y@t@y@z@y@v@w@x@{@v@y@t@w@r@w@r@w@n@w@z@q@r@u@v@s@r@o@r@o@l@i@h@_@\\_@TSPMVUNWTYVW\\]X[\\]Z]^a@^_@ZURONOJSZYNORULMNSRUTUVY\\]\\]^_@^_@b@c@d@c@`@e@`@e@b@e@b@g@f@g@h@i@h@k@l@k@l@i@d@]VMNSJQNQRUVYXY^_@\\_@^_@b@c@b@e@d@i@f@k@j@k@j@m@j@o@n@o@p@q@r@m@r@q@t@q@p@o@j@k@h@i@f@g@b@g@\\]\\QTMNOPMVMXYRWPYPWNWNQRSVUXYX]\\_@\\]b@a@b@a@b@a@h@c@j@i@j@g@j@i@l@i@n@i@n@k@n@k@r@m@t@o@r@o@v@q@r@s@t@w@~@q@z@s@t@q@l@k@f@a@\\[TUPUXUPOPQVUXW\\[^[^_@b@_@d@a@f@c@f@e@j@e@h@c@d@c@b@_@\\[TSNMNMNONINOPQZ[NMNORSTSTUXYZY^[^Y`@[`@_@d@_@b@c@f@c@f@e@h@e@f@e@f@c@f@e@h@e@`@_@^]\\]`@a@Z[RQXQRUX[PQRSTWX]Xa@Za@\\e@Zc@\\e@^e@b@e@b@i@b@m@d@m@f@q@h@q@h@q@h@w@f@w@d@y@b@}@Xu@Pc@JUHSN[HQHUJYN[Na@Re@Re@Vi@Zk@Zm@\\o@\\k@`@o@b@q@f@s@f@o@d@i@^_@VUPOLMLMLKLORSRUTWZ[\\]^]`@_@`@a@b@a@`@_@b@a@f@a@h@]n@[r@Wl@Ol@Mj@Kf@Kd@Kf@Kf@Mf@K`@IVEXAREd@KXGZG`@Ib@Kf@Kf@Ij@Kn@Kr@Mt@Kr@Mr@Op@Op@Oj@M`@IZGVEZEP?ZCT@T?ZC\\I^U^Yb@Uf@Qn@Kj@Kl@Kn@Mj@MZITG\\KVE^Eb@Ed@Cf@?f@Bh@@j@Dl@Fn@Dr@Fv@Hv@Hz@H~@H|@H~@N~@T|@Rn@Pf@J^HVF\\FPBT@ZFZHTFZF\\FPDRJTFb@HTFZFZF`@Hd@Hd@Jf@Jf@Lj@Jl@Nl@Lp@Np@Nl@Lj@Ll@Ln@Np@Nn@Ll@Lj@Nd@Jb@J^JXHVF`@H`@FPD\\HdAL^H`@JlAXh@Jj@Ll@L~A\\bB`@l@Lh@Jb@Hd@Jd@Jh@Jj@Lh@Jj@Lj@Jh@L^JXHTFZF\\Hb@Hb@Hb@Jd@JrAXh@Lj@Lh@Nl@Lp@Ln@Ln@Nl@Nn@Lh@Lb@Hb@Lb@Hf@Jh@Lf@Jh@L`@HTDVJVBRDXFXD\\FZF\\H^H`@J\\JVFTDPFRFXDPDRDVHZFZFZHTH`@DTD\\F\\Fb@Hd@Jd@Jf@Lh@Lh@Dj@Hn@Nl@Np@Np@Tp@Lp@Hp@Bp@?n@?p@Ap@Er@Ir@Or@Qp@Ur@[r@_@p@_@p@_@l@]j@Yd@Y^SZQTKTOZM\\KPM\\QRMVOZQZO^S`@U`@Uf@Yd@Wd@W^Wd@Yf@W`@Wh@YPKPKZSRKTKZO\\O^S`@Ub@Ub@Wb@U^W^Ub@Ud@Wh@Wh@Yd@Yf@Wf@Yj@Yj@]n@[l@_@l@_@p@]p@_@p@_@r@_@t@a@r@_@l@]j@[b@U\\MNIRI`@SXM\\Ob@Od@Mf@Kh@Il@Gl@Ip@Ir@It@Gv@Ix@Cx@Dz@Nv@Rj@RZJVD\\FTDXHZF`@Jd@H`@J^HZJXHXFZHVFTBXD\\B`@?f@Af@Eh@Kj@Oj@Sn@Yn@[n@[j@W`@MVIXGZETCXE^Ad@?f@@h@@n@?p@@t@@t@Bt@Bv@Bv@Bv@Bx@?v@Dv@Dx@Hx@Lx@Px@Rr@Pp@Nn@Nh@J`@J^HTDRJ\\FVF\\FXFXD^HRDTDXH\\H`@Hb@Jb@Hf@Jj@Hj@Hl@Db@?P?ZCf@EXCREZIRENEZMPIXIVGPEVINGRGTIPGRITMXI^E^Cd@E`@Cd@?f@@j@?f@?f@?j@@l@@j@@d@?b@?f@@~AN|Ab@h@ThAd@XJb@NhAXd@Hf@Ld@Nh@Jf@Lh@JjAPn@L\\D^DRFXF\\Fb@D\\FZBv@L\\DZF\\H\\F^Fb@Bf@Fh@Hl@Jr@Jt@Hv@Jr@Jt@Lr@Jp@Jp@Jp@Jn@Ff@Fb@D\\D\\B^?`@?`@A^E\\E^C^C`@C^A`@Cb@Ad@Ad@Ad@GZGVA^ARCTAZE\\E^K`@IZIRKRINKXGb@ITCRGTGXIXIXGTIXIPGZI\\I^GXE^Ib@Kb@Kd@Of@Mh@Sj@Qn@On@Sp@Up@Yp@Wt@Yt@Wr@Yp@Yj@Wf@Wb@STITUPIVMVMZO`@U`@Sd@Sv@[d@Q^O^MTKTIXI`@OTKVGVKXKZK`@M`@M`@Sd@Qj@Qn@Sp@Wn@Up@Ml@Ml@Sj@Qh@Qh@Qj@Qn@Sn@Ur@Ut@Sr@Up@Yn@Up@Sn@Wl@Sl@Sp@Sn@Wr@Wp@Yn@Yp@Up@Sn@Sf@Sh@Od@Ob@KZIRGZI`@OTIXK`@Kb@Of@Oh@Ol@Sn@Qn@Sp@Qn@Sn@Qf@Of@Mf@Mp@Ud@Of@Oj@Oj@Qn@Ql@Ol@QZKPGTKb@MTIXGZE^Kb@I`@M`@MZIVGXE^GREVIVIZK^K^KVKTGVKPETK\\K`@Kd@Ob@Mh@On@Sp@Sp@Sp@Qh@M^KTIXK\\KVKVGXCZA^C\\C`@Ab@Cb@Ab@Ab@Cb@Ad@?b@A^?^A^A^C^G`@K`@O`@O^OVMTIPKZWJQHSFSFSHSHWJYJ]L_@J[J[J[J[L[J[L]HYHSHWJWDQHUHWHUFQJa@LY^APHTJTJTHPFRHTHXLZJZNZLVJXKLc@FUFUBSN]PM`@JPHRHf@N","n":1214},{"name":"Tampico – Haciendas","via":"Por la UAT","color":"#007a63","start":"Tampico","end":"Haciendas","track":"u|qfChdhtQR@LLARGRITMXIXGPMXIXO`@ITIVKTIRGPI^[?QIQGYMMIUKQCQMFWL[HYL[FQJOJYJYLc@JSDSJ]HWKUYM[K[QWMUISISIOEUK_@O]OQIUKUKWKSIQIUKWGUAQZIRKTGVM\\Qd@IVKXKXKZK\\KZK\\MZK^K\\K\\MZK\\KXKXIVIVKXIVKRK^Md@KZIXIXKXK\\IZIXIVKTOLYF[BQAU@Y@_@?U?W@[?[@[@WBS?S@U?U?[@S@W@[@]@_@F_@FYJWFYH[H_@Lc@Nc@Le@Ne@Ne@Ne@Ne@Nc@L_@La@Ja@La@La@Ja@Lc@Ne@Lg@Ng@Ni@Li@Lk@Nk@Lm@Nm@Pq@Pq@Rq@Ro@Pk@Pc@L_@L[HWHQDOFWH_@DUFYF[J[J_@Ja@Lc@Lc@Na@Nc@Nc@Na@Ja@La@Je@Ha@Jc@Le@La@La@La@J_@L_@J_@Ja@Nc@J]J]J_@LYJSHUJUF[LUHUHYJYJ[L[J[LWJWHYJYJ]Ja@Na@Na@Pc@N[LUHUJOMESGUIYI[I[I]I]K]I]K_@I[I[I[K[OQe@HUJWH[J[JQFUBQOIUGYKYI[IYG[GYC]A_@A[E[WGS?S?S?_@?Q?UBQ@Q?c@@c@?]@S@a@?]?[?[?Y?[@a@?]?]A]@Q?Q@W?W?Y@W?S?S@S@W@W?Y?U?U?W?[?[BQ?W@W?Y?QCUD]Ba@AUCUC[G}@Oc@Ge@Eg@GcAO_@Ck@E[AOIUI]EYCSOCUE[G[EQ?UEWIYI_@Ie@E]EWEUGWGUG[I[I_@K[IQYQa@EU@Q?]?e@@[@[?Q?S?U@[?Q?Q?U@W@]ZG`@Eb@E\\CTGRC^CRATCROTUBY?_@Ac@?g@Ag@Aa@Aa@?_@A[CYCYEYE[E[G]I[KQEQEWESCUEYI]I]Ma@MUMOIWMSGWK]Oc@Oe@Qi@Sm@Uk@Yk@]o@]k@]g@[_@WUOSKYQOIQIYKSI]KQIWIYK[M]O_@Ma@Oc@Qe@Sc@Oc@Oe@Se@Oa@O]MUKWIYOOGSKYMYO_@Kc@M_@MQGWGQCWGUGc@I[C]Ga@Ge@Ki@Ki@Kg@Me@K_@I[EQE[EQEq@O[E_@Ec@Ie@Ia@IWGUISEa@IUAYEYG]Ia@Ka@M]KSG[MQEUEYG_@I[IQGQGQG_@K_@SSKQIUCOGYISEWIWG[I]Ka@Kc@Oc@Oe@Me@Oe@Mg@Me@Qg@Og@Og@Og@Oe@Qe@M_@M[KSIMOIWLe@LUPUTWRUJQASKQWGWHWN]T_@V_@Va@Ta@Xa@Vc@Xa@\\a@b@]h@Wp@Wr@Wt@Wr@Yv@Yt@Yv@Yt@_@p@e@j@e@h@a@j@e@h@c@h@a@l@e@l@e@j@e@l@g@l@g@l@g@l@g@n@e@j@e@j@g@j@k@f@o@f@o@f@q@h@q@h@o@f@m@d@k@b@g@^e@^c@Za@Zc@\\a@\\a@\\a@^a@`@c@d@e@j@c@j@_@l@a@l@_@n@[f@SXOTOTQVUZU^W`@W^W`@U^QXMRQVQRS^KROROVQVSZU\\Y^Y^[^a@^a@^e@b@g@d@g@d@k@f@k@h@o@h@o@j@o@l@o@j@o@j@m@h@m@f@o@b@q@^s@`@s@^s@^q@^s@^i@X]RWNSJSLULWLWLWN[L[P]N]P[R]PYNYPYPULWNMLYN_@RULUNULWN[N]P]P]PYNULOHYHQDSLSNSHOHULQHOJSN[VSLUNWPWP[N[P[NYNYN[P[N_@P]PYNULOHSHYN_@RSNSJQJQHOHQHQFQJOJ]TQJSJSJSLULWLWNWLYNYNYN[P]P[P[N]NYN[LYJSFQFSFUJ]HSBSDYB[@[AQ@[AY?Y@g@?WAYCYE[E[GWGWEWEYGYIWEYGWEUGUEUGUEWGWGWIYGYGYGYGYGYGYEYI[GYGYGYGYGUGWGUEYIYGWGSEQC[ISGYEQEWGYGSG[G_@IWE[G]Ia@Ie@Ie@Ke@Kc@Ka@K]GUGUG[GQEWEWGYG]G]Ka@I_@Ia@Ia@Ia@Ka@Ic@Ia@Ka@K]IYISESGQC_@EWCYG[I]KWI[G[G[IYEQE]Gc@IYIWGWG[G[IYI[G[E]I_@Ia@Ie@Ke@Ke@I]ISGSEUGg@IYE[I]I[I]G]G[GWGWGYIYGYGYG]I[G[G[G]I]I]I_@I_@I_@I_@Ia@K_@I_@Ic@Ke@Ke@Ig@Ki@Mi@Ma@K[IWGUGSISE_@GUEWG[G[G_@I]I_@I[IWGYEYEe@MWGYG[G]G[IYGUEQEYEe@IYI[I[K]K]KYG_@Ga@Ie@Gg@Gk@Go@Go@Eq@Es@Gq@Gq@Es@Gs@Gs@Go@Eg@Ec@?a@?e@?i@@i@Fo@No@Nq@Pk@Le@H_@F[HYFQBUF]DU@WA[E]@YJUNSRSNSHYH]JWDYF[H]Ha@He@He@Ji@Jg@Li@Jk@Jm@Jo@Lq@Ns@Pu@Ny@Py@P{@P{@T}@P}@P}@P}@R{@V{@Zy@b@w@d@q@f@g@f@c@`@]\\UTQNMNKLQLONQNQRURUTYV]Z[Z]Z[^]^_@b@]d@]f@_@f@]h@[j@]h@[l@[n@[n@Yp@[r@[r@Yp@Yr@Ur@Yr@[r@[r@a@p@c@n@c@l@e@l@e@n@c@l@g@n@i@l@i@j@e@l@a@h@Y`@UZMRKNKLQTQRQXSTQNUOW[MOSQOQMKWWWYMMMMQSQSOQSQOMQO]]OQQUSSMOSUY[OQOOMMSQYWMMYYOOOOOMMOOOOOUW[YSSQQSSQQOQOQSQQQQQUSOOOYH[AUOG]CSCUCWAUASAWC_@CU?SCWCYCYEWCSAYCWHE^Ad@ATARARAVC\\Eb@CVCVCZCZC\\AXA\\CPAXAVCXCTARCZC^ARCZAXCXCZAVCTEp@CRC^G\\Ad@Gp@Cl@ATC^C\\CZEVa@?[EY?YEUCQAUCKUDg@BYE[I[Q]Q]Qa@Sc@Ua@Se@Uc@Sa@S_@Q]MYOYMYISOUMWKQMWKWGQGYMa@GSESGUIUCQKWa@y@OYO[Q]Qa@S_@Sa@Uc@Ug@Ug@Yi@Wi@Wi@Yk@Yk@Yi@Wk@Yk@Yk@[i@Ya@S_@QYMUOUKOMW?ULMXSNOPQRQRSTSPQRQNMRSVWNMNMLMNMNQPOLMXWNQRQRQTQTUTSNOLMNMZYNOLMXWLMVURUNMJOG]MQKOMWQYQUU[S]ISWKSJWROHQLQNOLOJYR[ZOJWPWPOLWNSNYVWTYTSLOLOJQNMJWLOLUPWRSPMLWPUJUPKLFTNVJLLRNVNTLRLRJPNPLPJPPZFRQVQNQPQRS?WS[QMKMOKSMUOUQYU]U]Q[OSOSS[KQMSOWQWMSQWMQKS","n":1352},{"name":"Hacienda – Prados","via":"Altamira · Combi","color":"#b85213","start":"Hacienda","end":"Prados","track":"svogCp{ktQLMTEJLLRLNPZLRNVPXRZT^T`@Vd@Td@Vb@Vd@Tb@Th@Tf@Vh@Xj@d@~@Vj@Vf@Tf@Rb@R`@JVHPLZR\\HTXd@H\\H\\H`@Lb@Ph@P`@NZHNN\\LVLZP\\LXNVHN@RVXLRNXP^N\\N\\P^P\\LZJVFVBVCR?V@TNNTCTA`@DZF^@ZDVBT@\\DP@T@V@XBZ@XBXDRBZHVFF^PTTVNPRPNPLNNNLLRXPPRNRRNVLRJNPPLNW\\ONQRWRUVQTQTQLETRTRNTRPNPPZTS`@s@f@aA|@k@b@i@d@k@f@m@h@q@j@_BzAq@j@q@j@s@n@s@n@u@p@y@p@w@r@{@r@{@r@{@v@y@v@{@t@y@t@y@n@s@p@k@h@i@`@g@b@k@b@o@j@s@l@q@l@q@r@o@l@m@h@k@f@i@d@a@^]ZUTOVKLMPUV[\\]^g@^o@\\q@Xs@Xw@V{@Z{@Xy@\\y@`@{@d@y@f@w@j@u@l@w@r@u@v@s@x@s@v@m@|@i@bAg@`A_@`AYdA_@bA_@bAa@|@g@z@g@x@m@v@o@t@s@l@m@n@i@f@a@`@[ZQPONSRQPSROPYZMLONQPQPUTUTQPQRQRWTYXYZ[VYZYXYVYXYXYZYVSTOPONON]f@YX]`@e@d@g@d@i@f@i@h@m@j@m@l@q@r@o@r@o@r@q@t@s@v@u@v@y@v@w@t@u@t@u@j@o@r@o@p@m@n@m@l@k@l@m@n@o@j@o@p@q@p@q@n@o@r@q@r@m@n@o@n@k@h@o@d@w@`@_AZ}@Xw@\\s@b@o@j@e@h@a@l@[d@Sb@GXGTQz@E^CZ?^?ZDZBTBXDZDXDb@Fh@Dr@At@Gv@Ix@Kz@Kz@K|@K|@Kz@Ir@Ij@Eb@E`@E^E`@EXCVCRIb@EPGd@Kb@Ob@oFhH_@`@a@`@[\\[XUTUPOLOLUROPSV[Za@\\[Z_@Z[ZUZMPKNKYFTIPITIXK\\I\\CZEVCTCTAXARAREXCXCRE\\Ed@ARCXCZCVCXCXE\\E\\C\\EXCXETCVGZIb@M`@W^]Tg@Vi@Lg@Hc@Bc@A_@CWA","n":374},{"name":"Centro de Tampico – Colonias","via":"","color":"#7341b8","start":"Centro","end":"Colonias","track":"yqqfCp}gtQr@aCL[p@qBN[HSJQFYH[DWFSFQJSLQLQ?W@_@Da@D_@DWA]SKWE]EQEQOOKUMUO[MYIUKWKUQ[M[MUMQIUM_@QWKYOYMUKWI]OWOOISOSMQIOIUCY`@M\\O`@Od@MZGROf@GTIXQd@IVKVO\\O^KZKXKXKXK\\KZMZIXKZKVKZMZK\\KZEPERIRITKVITIRKXKVIRIVKXO^I^ITGPG\\IRM\\O`@Qh@Ul@Uj@Qd@M^KTIRK\\GTKXI^M\\M^M\\K\\M`@Od@Qd@Sb@O`@M`@M^KXSP]HY@W?Q?_@@UAW@[A]@[Ba@B]@YAS@Q?]@g@F[?Y?YBYD[H]L[HUDYGc@Qe@Oe@Q_@M_@Oc@Qi@Qi@Uk@Si@Si@Um@Sm@Uk@Uk@Sk@Si@Sa@Qc@Oa@Q_@OYKSGUIW@OVM^Mb@Ob@Ob@I\\GRMVONYD_@K]OUEQB]HWH]Ha@Hi@Jg@Hi@Fg@Fa@H_@HYFSDSB]FSFWD]F_@H_@Fa@H_@HYFU@YG[Ma@Ee@@e@@e@?i@@g@@g@?e@@g@?g@?i@?e@?g@@e@@_@@Y?_@@W@[?a@?g@?g@@c@?a@@aJHm@@m@@o@@e@@[@S?U@Q?[@_@Ae@?e@@k@@i@@i@?i@@k@?k@?k@@c@@a@@Y?[Ba@?[A[?e@@i@?m@?k@?k@?e@@]@U?W?i@?[?e@@e@?g@Bi@@e@@g@@k@?i@@k@?g@@c@?c@Aa@C_@E_@Ec@Gc@Ec@Ee@Ea@C]CWEQQI]Ga@Ga@Ic@Ia@Ia@Ic@Ic@Ia@Ga@I_@GYGYGWEWESGYG]I]GYEWEUTg@","n":323},{"name":"Enlace Norte","via":"Haciendas – Altamira","color":"#9c387f","start":"Haciendas","end":"Altamira","track":"svogCp{ktQLMTEJLLRLNPZLRNVPXRZT^T`@Vd@Td@Vb@Vd@Tb@Th@Tf@Vh@Xj@d@~@Vj@Vf@Tf@Rb@R`@JVHPLZR\\HTXd@H\\H\\H`@Lb@Ph@P`@NZHNN\\LVLZP\\LXNVHN@RVXLRNXP^N\\N\\P^P\\LZJVFVBVCR?V@TNNTCTA`@DZF^@ZDVBT@\\DP@T@V@XBZ@XBXDRBZHVFF^PTTVNPRPNPLNNNLLRXPPRNRRNVLRJNPPLNW\\ONQRWRUVQTQTQLETRTRNTRPNPPZTS`@s@f@aA|@k@b@i@d@k@f@m@h@q@j@_BzAq@j@q@j@s@n@s@n@u@p@y@p@w@r@{@r@{@r@{@v@y@v@{@t@y@t@y@n@s@p@k@h@i@`@g@b@k@b@o@j@s@l@q@l@q@r@o@l@m@h@k@f@i@d@a@^]ZUTOVKLMPUV[\\]^g@^o@\\q@Xs@Xw@V{@Z{@Xy@\\y@`@{@d@y@f@w@j@u@l@w@r@u@v@s@x@s@v@m@|@i@bAg@`A_@`AYdA_@bA_@bAa@|@g@z@g@x@m@v@o@t@s@l@m@n@i@f@a@`@[ZQPONSRQPSROPYZMLONQPQPUTUTQPQRQRWTYXYZ[VYZYXYVYXYXYZYVSTOPONON]f@YX]`@e@d@g@d@i@f@i@h@m@j@m@l@q@r@o@r@o@r@q@t@s@v@u@v@y@v@w@t@u@t@u@j@o@r@o@p@m@n@m@l@k@l@m@n@o@j@o@p@q@p@q@n@o@r@q@r@m@n@o@n@k@h@o@d@w@`@_AZ}@Xw@\\s@b@o@j@e@h@a@l@[d@Sb@GXGTQz@E^CZ?^?ZDZBTBXDZDXDb@Fh@Dr@At@Gv@Ix@Kz@Kz@K|@K|@Kz@Ir@Ij@Eb@E`@E^E`@EXCVCRIb@EPGd@Kb@Ob@oFhH_@`@a@`@[\\[XUTUPOLOLUROPSV[Za@\\[Z_@Z[ZUZMPKNKYFTIPITIXK\\I\\CZEVCTCTAXARAREXCXCRE\\Ed@ARCXCZCVCXCXE\\E\\C\\EXCXETCVGZIb@M`@W^]Tg@Vi@Lg@Hc@Bc@A_@CWAA?c@Ca@C_@Aa@Ca@Ac@Cg@Cg@Cg@Ce@Ce@Ce@Cc@E_@Ca@Cc@Cc@Ai@Cg@Ci@Cm@Em@Co@Co@Eq@Em@Ei@A]CWAYCUAO?EAE?E?????C?MAQASAWAUAWAYCWAUAW?WAY?W?Y@[@_@@a@Bc@Fa@Da@Hc@He@Jc@Le@Pc@Nc@Nc@Ne@Pg@Pc@Ne@Lc@Ne@Lc@Nc@Nc@La@L]L]JSFIBEBGBODSFWHYJYJ[HYJ[HYH_@Le@Pe@Nk@Ri@Pg@Pe@Ne@Ra@N]J[JYHYJWHQFMBEBCBCD?HFDH?HEFGJEJEFE@?????????????????????????????????????","n":511,"fictional":true},{"name":"Línea Laguna","via":"Centro – zona universitaria","color":"#1365c9","start":"Centro","end":"zona universitaria","track":"yqqfCp}gtQr@aCL[p@qBN[HSJQFYH[DWFSFQJSLQLQ?W@_@Da@D_@DWA]SKWE]EQEQOOKUMUO[MYIUKWKUQ[M[MUMQIUM_@QWKYOYMUKWI]OWOOISOSMQIOIUCY`@M\\O`@Od@MZGROf@GTIXQd@IVKVO\\O^KZKXKXKXK\\KZMZIXKZKVKZMZK\\KZEPERIRITKVITIRKXKVIRIVKXO^I^ITGPG\\IRM\\O`@Qh@Ul@Uj@Qd@M^KTIRK\\GTKXI^M\\M^M\\K\\M`@Od@Qd@Sb@O`@M`@M^KXSP]HY@W?Q?_@@UAW@[A]@[Ba@B]@YAS@Q?]@g@F[?Y?YBYD[H]L[HUDYGc@Qe@Oe@Q_@M_@Oc@Qi@Qi@Uk@Si@Si@Um@Sm@Uk@Uk@Sk@Si@Sa@Qc@Oa@Q_@OYKSGUIW@OVM^Mb@Ob@Ob@I\\GRMVONYD_@K]OUEQB]HWH]Ha@Hi@Jg@Hi@Fg@Fa@H_@HYFSDSB]FSFWD]F_@H_@Fa@H_@HYFU@YG[Ma@Ee@@e@@e@?i@@g@@g@?e@@g@?g@?i@?e@?g@@e@@_@@Y?_@@W@[?a@?g@?g@@c@?a@@aJHm@@m@@o@@e@@[@S?U@Q?[@_@Ae@?e@@k@@i@@i@?i@@k@?k@?k@@c@@a@@Y?[Ba@?[A[?e@@i@?m@?k@?k@?e@@]@U?W?i@?[?e@@e@?g@Bi@@e@@g@@k@?i@@k@?g@@c@?c@Aa@C_@E_@Ec@Gc@Ec@Ee@Ea@C]CWEQQGDIQYQa@EU@Q?]?e@@[@[?Q?S?U@[?Q?Q?U@W@]ZG`@Eb@E\\CTGRC^CRATCROTUBY?_@Ac@?g@Ag@Aa@Aa@?_@A[CYCYEYE[E[G]I[KQEQEWESCUEYI]I]Ma@MUMOIWMSGWK]Oc@Oe@Qi@Sm@Uk@Yk@]o@]k@]g@[_@WUOSKYQOIQIYKSI]KQIWIYK[M]O_@Ma@Oc@Qe@Sc@Oc@Oe@Se@Oa@O]MUKWIYOOGSKYMYO_@Kc@M_@MQGWGQCWGUGc@I[C]Ga@Ge@Ki@Ki@Kg@Me@K_@I[EQE[EQEq@O[E_@Ec@Ie@Ia@IWGUISEa@IUAYEYG]Ia@Ka@M]KSG[MQEUEYG_@I[IQGQGQG_@K_@SSKQIUCOGYISEWIWG[I]Ka@Kc@Oc@Oe@Me@Oe@Mg@Me@Qg@Og@Og@Og@Oe@Qe@M_@M[KSIMOIWLe@LUPUTWRUJQASKQWGWHWN]T_@V_@Va@Ta@Xa@Vc@Xa@\\a@b@]h@Wp@Wr@Wt@Wr@Yv@Yt@Yv@Yt@_@p@e@j@e@h@a@j@e@h@c@h@a@l@e@l@e@j@e@l@g@l@g@l@g@l@g@n@e@j@e@j@g@j@k@f@o@f@o@f@q@h@q@h@o@f@m@d@k@b@g@^e@^c@Za@Zc@\\a@\\a@\\a@^a@`@c@d@e@j@c@j@_@l@a@l@_@n@[f@SXOTOTQVUZU^W`@","n":558,"fictional":true},{"name":"Corredor Central","via":"Tampico – Haciendas","color":"#007266","start":"Tampico","end":"Haciendas","track":"c}qfCvdhtQg@OSIQIa@KQLO\\CRGTGTMb@YJWK[M[O[KYMUISIQGUIUKUKQI_@@MXK`@GPITIVITEPKVIVIRIXM\\KZMZKZKZKZKZM^K\\KXIVIRGRGRIRKP[VQJUHWL_@Na@Na@Na@J_@F_@B_@@_@@_@?c@@e@?c@@c@Bc@@c@@c@Ba@@]B_@B[@YBWFWJ]JYJUH_@Ji@Lq@Pq@Rq@Ro@Ri@Nc@Le@Na@J]JUJQDWJUFWJ_@J_@J[JWHWHSD_@FYDWF[Ha@La@Lc@H_@J[DYFUHc@LUJQF[Jm@Pm@No@Pk@Pk@Ng@Ne@Nq@Tg@Lg@Lg@No@Po@Rq@Po@Ro@Pm@Ri@Ng@Nc@Na@JYJUHa@N[HSF[Hc@Je@Ni@Ng@Ro@Rq@Rq@To@Xq@Xs@Vo@Vq@Rm@Rm@Ro@Vq@Ro@Tq@Xs@Tu@Rs@To@To@Rk@Pi@Pi@Pk@Pm@Rm@Lq@Lo@Tq@Vo@Rk@Pe@Pa@Ra@La@L[JYJWJWFUJa@NYHUHUJ_@L_@Ne@Pw@Ze@Ra@Ra@T[NWLWLQHUTUHc@Rg@Vk@Vq@Xs@Xu@Vu@Xq@Vq@Xq@To@Ro@Nk@Pi@Rg@Le@Nc@Jc@J_@HYD_@F]H[HQFYHUHYFYHYHUFSFUBc@HYFOJSHSJ[Ha@H_@J]D[DU@SB_@@W@[Fe@Fe@@e@@c@@a@B_@@a@B_@B_@B]D_@Da@@a@?_@?]C]Ec@Eg@Go@Gq@Kq@Kq@Ks@Ku@Ms@Kw@Ku@Is@Km@Ki@Ig@Gc@C_@G]G]I[G]Ew@M[C]Gc@E]GYGSG_@E]Eo@MkAQi@Kg@Mi@Ke@Og@Me@IiAYc@OYKiAe@i@U}Ac@_BOg@Ac@?e@?k@Am@Ak@Ag@?g@?k@?g@Ae@?a@Be@D_@B_@DYHULSHQFUHSFOFWHQDWFYHQH[LODSD[HSDYBg@D[BQ?c@?m@Ek@Ik@Ig@Kc@Ic@Ka@I]IYIUESE_@IYEYG]GWG]GSKUE_@Ia@Ki@Ko@Oq@Os@Qy@Sy@Qy@My@Iw@Ew@Ey@?w@Cw@Cw@Cu@Cu@Cu@Aq@Ao@?i@Ag@Ae@?_@@YDUB[DYFWHa@Lk@Vo@Zo@Zo@Xk@Rk@Ni@Jg@Dg@@a@?]CYEUCWG[IYGYI[K_@Ia@Ke@Ia@K[GYIUE]GWE[Kk@Sw@S{@Oy@Ey@Bw@Hu@Fs@Hq@Hm@Hm@Fi@Hg@Je@Lc@N]NYLa@RSHOH]Lc@Tk@Zm@\\s@^u@`@s@^q@^q@^q@\\m@^m@^o@Zk@\\k@Xg@Xg@Ve@Xi@Xi@Ve@Vc@T_@T_@Vc@Tc@Vc@Ta@T_@R]N[NUJSJ[RQJQJi@Xa@Vg@Ve@X_@Ve@Ve@Vg@Xa@Ta@T_@R[N[PWNSL]PQL]J[LUNUJ[P_@Re@Xk@Xm@\\q@^q@^s@^s@Zq@Ts@Ps@Ns@Hq@Dq@@o@?q@?q@Cq@Iq@Mq@Uq@Om@Oo@O@_@UGUEUGUEWGWGWIYGYGYGYGYGYGYEYI[GYGYGYGYGUGWGUEYIYGWGSEQC[ISGYEQEWGYGSG[G_@IWE[G]Ia@Ie@Ie@Ke@Kc@Ka@K]GUGUG[GQEWEWGYG]G]Ka@I_@Ia@Ia@Ia@Ka@Ic@Ia@Ka@K]IYISESGQC_@EWCYG[I]KWI[G[G[IYEQE]Gc@IYIWGWG[G[IYI[G[E]I_@Ia@Ie@Ke@Ke@I]ISGSEUGg@IYE[I]I[I]G]G[GWGWGYIYGYGYG]I[G[G[G]I]I]I_@I_@I_@I_@Ia@K_@I_@Ic@Ke@Ke@Ig@Ki@Mi@Ma@K[IWGUGSISE_@GUEWG[G[G_@I]I_@I[IWGYEYEe@MWGYG[G]G[IYGUEQEYEe@IYI[I[K]K]KYG_@Ga@Ie@Gg@Gk@Go@Go@Eq@Es@Gq@Gq@Es@Gs@Gs@Go@Eg@Ec@?a@?e@?i@@i@Fo@No@Nq@Pk@Le@H_@F[HYFQBUF]DU@WA[E]@YJUNSRSNSHYH]JWDYF[H]Ha@He@He@Ji@Jg@Li@Jk@Jm@Jo@Lq@Ns@Pu@Ny@Py@P{@P{@T}@P}@P}@P}@R{@V{@Zy@b@w@d@q@f@g@f@c@`@]\\UTQNMNKLQLONQNQRURUTYV]Z[Z]Z[^]^_@b@]d@]f@_@f@]h@[j@]h@[l@[n@[n@Yp@[r@[r@Yp@Yr@Ur@Yr@[r@[r@a@p@c@n@c@l@e@l@e@n@c@l@g@n@i@l@i@j@e@l@a@h@Y`@UZMRKNKLQTQRQXSTQNUOW[MOSQOQMKWWWYMMMMQSQSOQSQOMQO]]OQQUSSMOSUY[OQOOMMSQYWMMYYOOOOOMMOOOOOUW[YSSQQSSQQOQOQSQQQQQUSOOOYH[AUOG]CSCUCWAUASAWC_@CU?SCWCYCYEWCSAYCWHE^Ad@ATARARAVC\\Eb@CVCVCZCZC\\AXA\\CPAXAVCXCTARCZC^ARCZAXCXCZAVCTEp@CRC^G\\Ad@Gp@Cl@ATC^C\\CZEVa@?[EY?YEUCQAUCKUDg@BYE[I[Q]Q]Qa@Sc@Ua@Se@Uc@Sa@S_@Q]MYOYMYISOUMWKQMWKWGQGYMa@GSESGUIUCQKWa@y@OYO[Q]Qa@S_@Sa@Uc@Ug@Ug@Yi@Wi@Wi@Yk@Yk@Yi@Wk@Yk@Yk@[i@Ya@S_@QYMUOUKOMW?ULMXSNOPQRQRSTSPQRQNMRSVWNMNMLMNMNQPOLMXWNQRQRQTQTUTSNOLMNMZYNOLMXWLMVURUNMJOG]MQKOMWQYQUU[S]ISWKSJWROHQLQNOLOJYR[ZOJWPWPOLWNSNYVWTYTSLOLOJQNMJWLOLUPWRSPMLWPUJUPKLFTNVJLLRNVNTLRLRJPNPLPJPPZFRQVQNQPQRS?WS[QMKMOKSMUOUQYU]U]Q[OSOSS[KQMSOWQWMSQWMQKS","n":1134,"fictional":true},{"name":"Expreso Sur","via":"Colonias – Av. Hidalgo","color":"#ae490f","start":"Colonias","end":"Av. Hidalgo","track":"k~xfC`hhtQUf@DTDVFXH\\F\\FXDRDVFVFXFXH^F`@H`@Hb@Hb@H`@H`@Hb@F`@F`@H\\PPVD\\B`@Bd@Db@Db@Db@F^D^D`@Bb@@b@?f@Aj@?h@Aj@?f@Ad@Ah@Af@Cd@?d@AZ?h@?V?T?\\Ad@Aj@?j@?l@?h@?d@AZ?Z@`@?ZCX?`@Ab@Aj@Aj@?j@?h@Ah@?h@Aj@Ad@Ad@?^@ZAP?TAR?ZAd@An@Al@Al@A`JI`@Ab@?f@Af@?`@?Z?VA^AX?^Ad@Af@Ad@?h@?f@?f@?d@Af@?f@Ah@Ad@?d@Ad@A`@DZLXFTAXG^I`@I^G^I\\GVERG\\GRCREXG^I`@If@Gh@Gf@Ih@K`@I\\IVI\\IPCTD\\N^JXENOLWFSH]Nc@Nc@Lc@L_@NWVATHRFXJ^N`@Pb@N`@Ph@Rj@Rj@Rj@Tl@Tl@Rh@Th@Rj@Rh@Th@Pb@P^N^Ld@Pd@Nb@PXFTEZI\\MZIXEXCX?Z?f@G\\AP?RAX@?Pc@@c@Ba@@]B_@B[@YBWFWJ]JYJUH_@Ji@Lq@Pq@Rq@Ro@Ri@Nc@Le@Na@J]JUJQDWJUFWJ_@J_@J[JWHWHSD_@FYDWF[Ha@La@Lc@H_@J[DYFUHc@LUJQF[Jm@Pm@No@Pk@Pk@Ng@Ne@Nq@Tg@Lg@Lg@No@Po@Rq@Po@Ro@Pm@Ri@Ng@Nc@Na@JYJUHa@N[HSF[Hc@Je@Ni@Ng@Ro@Rq@Rq@To@Xq@Xs@Vo@Vq@Rm@Rm@Ro@Vq@Ro@Tq@Xs@Tu@Rs@To@To@Rk@Pi@Pi@Pk@Pm@Rm@Lq@Lo@Tq@Vo@Rk@Pe@Pa@Ra@La@L[JYJWJWFUJa@NYHUHUJ_@L_@Ne@Pw@Ze@Ra@Ra@T[NWLWLQHUTUHc@Rg@Vk@Vq@Xs@Xu@Vu@Xq@Vq@Xq@To@Ro@Nk@Pi@Rg@Le@Nc@Jc@J_@HYD_@F]H[HQFYHUHYFYHYHUFSFUBc@HYFOJSHSJ[Ha@H_@J]D[DU@SB_@@W@[Fe@Fe@@e@@c@@a@B_@@a@B_@B_@B]D_@Da@@a@?_@?]C]Ec@Eg@Go@Gq@Kq@Kq@Ks@Ku@Ms@Kw@Ku@Is@Km@Ki@Ig@Gc@C_@G]G]I[G]Ew@M[C]Gc@E]GYGSG_@E]Eo@MkAQi@Kg@Mi@Ke@Og@Me@IiAYc@OYKiAe@i@U}Ac@_BOg@Ac@?e@?k@Am@Ak@Ag@?g@?k@?g@Ae@?a@Be@D_@B_@DYHULSHQFUHSFOFWHQDWFYHQH[LODSD[HSDYBg@D[BQ?c@?m@Ek@Ik@Ig@Kc@Ic@Ka@I]IYIUESE_@IYEYG]GWG]GSKUE_@Ia@Ki@Ko@Oq@Os@Qy@Sy@Qy@My@Iw@Ew@Ey@?w@Cw@Cw@Cu@Cu@Cu@Aq@Ao@?i@Ag@Ae@?_@@YDUB[DYFWHa@Lk@Vo@Zo@Zo@Xk@Rk@Ni@J","n":526,"fictional":true}];
+  const by=id=>document.getElementById('rt-'+id);
+  const map=by('map'), art=by('svg'), list=by('list'), menu=by('select'), all=by('all');
+  const play=by('play'), slider=by('progress'), tiles=by('tiles'), root=document.getElementById('transporte-publico');
+  const rad=Math.PI/180, km=v=>v.toFixed(1)+' km';
+  // Delta-encoded latitude and longitude for original tracks and fictional combinations, preserved to 0.00001°.
+  function decode(s){
+    let k=0,lat=0,lon=0;
+    const points=[];
+    function next(){
+      let value=0,shift=0,c;
+      do{c=s.charCodeAt(k++)-63;value|=(c&31)<<shift;shift+=5}while(c>=32);
+      return value&1?~(value>>>1):value>>>1;
+    }
+    while(k<s.length){
+      lat+=next();lon+=next();
+      const a=lat/1e5*rad,b=lon/1e5*rad,prev=points[points.length-1];
+      const h=prev?Math.sin((a-prev.a)/2)**2+Math.cos(a)*Math.cos(prev.a)*Math.sin((b-prev.b)/2)**2:0;
+      const d=prev?prev.d+12742*Math.asin(Math.sqrt(h)):0;
+      if(!prev||d>prev.d)points.push({a,b,d,x:.5+b/(2*Math.PI),y:.5-Math.asinh(Math.tan(a))/(2*Math.PI)});
+    }
+    return points;
+  }
+  tracks.forEach(r=>{
+    r.pts=decode(r.track);
+    r.len=r.pts[r.pts.length-1].d;
+    r.label=r.name+(r.via?' · '+r.via:'');
+  });
+  const groups=[tracks.filter(r=>!r.fictional),tracks.filter(r=>r.fictional)];
+  const buttons=by('groups').querySelectorAll('button');
+  let routes=groups[0];
+  const lastSelection=[0,0];
+  function chooseGroup(index){
+    routes=groups[index];
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    by('total').textContent='Ver las '+routes.length+' rutas';
+    by('fiction').hidden=!index;
+    by('note').textContent=index?'Estos recorridos son ficticios y solo sirven para probar el mapa.':'Trazos de referencia del prototipo. El servicio actual puede variar.';
+    list.replaceChildren();
+    menu.replaceChildren();
+    routes.forEach((r,i)=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.style.setProperty('--dot',r.color);
+      button.innerHTML='<i aria-hidden="true"></i><span>'+r.name+(r.via?'<em>'+r.via+'</em>':'')+'</span><b>'+km(r.len)+'</b>';
+      button.addEventListener('click',()=>select(i));
+      list.append(button);
+      menu.add(new Option(r.fictional?r.name:['Tampico – Altamira (UAT)','Tampico – Altamira (Hidalgo)','Tampico – Haciendas (UAT)','Hacienda – Prados (Combi)','Centro de Tampico – Colonias'][i],String(i)));
+    });
+    select(lastSelection[index]);
+  }
+  buttons.forEach((btn,i)=>btn.addEventListener('click',()=>chooseGroup(i)));
+  let current=0,zoom=0,W=0,H=0,S=0,cx=0,cy=0,baseX=0,baseY=0,baseS=0,offsetX=0,offsetY=0;
+  let fraction=0,frame=null,drag=null,visible=false,renderTimer=0;
+  const drawXY=p=>[offsetX+p.x*S,offsetY+p.y*S];
+  const color=()=>routes[current].color;
+  const visibleTracks=()=>all.checked?routes:[routes[current]];
+  // Display only visible OpenStreetMap tiles. Geometry, playback and distances also work without a tile server.
+  let generation=0,baseTiles=null;
+  function background(){
+    const tag=++generation;
+    function fallback(){
+      if(tag!==generation)return;
+      tiles.replaceChildren();
+      by('credit').hidden=true;by('status').hidden=false;
+    }
+    if(!visible||!/^https?:$/.test(location.protocol)||!navigator.onLine){fallback();return}
+    const z=Math.min(18,Math.round(Math.log2(S/256))),size=S/2**z;
+    const sheet=document.createDocumentFragment();
+    let pending=0,failed=false;
+    const redraw=()=>{
+      if(tag!==generation||failed||pending>0)return;
+      tiles.replaceChildren(sheet);
+      baseTiles={x:offsetX,y:offsetY,s:S};tiles.style.transform="";
+      by('credit').hidden=false;by('status').hidden=true;
+    };
+    const pieces=[];
+    for(let i=Math.floor(-offsetX/size);i*size+offsetX<W;i++){
+      for(let j=Math.floor(-offsetY/size);j*size+offsetY<H;j++){
+        const img=new Image();
+        img.alt='';img.draggable=false;
+        img.style.cssText='width:'+(size+.5)+'px;height:'+(size+.5)+'px;left:'+(offsetX+i*size)+'px;top:'+(offsetY+j*size)+'px';
+        img.onload=()=>{pending--;redraw()};
+        img.onerror=()=>{failed=true;fallback()};
+        sheet.append(img);pieces.push([img,map.dataset.tiles+'/'+z+'/'+i+'/'+j+'.png']);
+      }
+    }
+    pending=pieces.length;
+    pieces.forEach(([img,url])=>{img.src=url});
+  }
+  function svgLine(r,active){
+    const d=r.pts.map(p=>drawXY(p).map(v=>v.toFixed(2)).join(',')).join(' ');
+    return '<g stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="'+(active?1:.73)+'"><polyline points="'+d+'" stroke="white" stroke-width="'+(active?7.5:6)+'"/><polyline points="'+d+'" stroke="'+r.color+'" stroke-width="'+(active?4.4:3.2)+'"/></g>';
+  }
+  function pin(p,label,end){
+    const [x,y]=drawXY(p);
+    const width=label.length*6.65+18;
+    const nearControls=x>W-65-width&&y<140;
+    const left=(x>W/2||nearControls)&&x>width+15;
+    const dx=left?-width-14:14;
+    const shift=!routes[current].fictional&&current===3&&!end&&!all.checked?-24:0;
+    const fill=end?'#12373c':'#fff',ink=end?'#fff':'#12373c';
+    return '<g transform="translate('+x+' '+y+')"><circle fill="white" stroke="'+color()+'" stroke-width="3" r="7"/>'+
+    (end?'<circle fill="'+color()+'" r="3"/>':'')+
+    '<g transform="translate(0 '+shift+')"><rect x="'+dx+'" y="-12" rx="6" width="'+width+'" height="24" fill="'+fill+'" stroke="#173e3a" stroke-opacity=".15"/><text text-anchor="middle" x="'+(dx+width/2)+'" y="4" font-family="Arial" font-weight="bold" font-size="12" fill="'+ink+'">'+label+'</text></g></g>';
+  }
+  function draw(){
+    const r=routes[current];
+    S=baseS*2**zoom;
+    offsetX=W/2-cx*S;offsetY=H/2-cy*S;
+    const lines=visibleTracks().filter(t=>t!==r).map(t=>svgLine(t,false)).join('');
+    const a=r.pts[0],b=r.pts[r.pts.length-1];
+    const fullLabel=W>425&&!all.checked&&!r.fictional;
+    const txtA=fullLabel?'Inicio · '+r.start:'Inicio',txtB=fullLabel?'Fin · '+r.end:'Fin';
+    art.innerHTML=lines+svgLine(r,true)+pin(a,txtA,false)+pin(b,txtB,true)+
+      '<g id="rt-position"><circle r="13" fill="'+color()+'" opacity=".21"/><circle r="8" fill="'+color()+'" stroke="white" stroke-width="3"/><circle r="2.5" fill="white"/></g>';
+    art.setAttribute('aria-label',(r.fictional?'Simulación de rutas ficticias. ':'')+(all.checked?routes.length+' trayectos. Ruta seleccionada, ':'')+r.label+'. Inicio en '+r.start+', fin en '+r.end+'. '+km(r.len)+' aproximadamente.');
+    const mpp=40075016.686*Math.cos(Math.atan(Math.sinh(Math.PI*(1-2*cy))))/S;
+    const length=[10,20,50,100,200,500,1000,2000,5000,10000].filter(n=>n/mpp<Math.min(96,W*.3)).pop()||10;
+    by('scale').textContent=length>=1000?length/1000+' km':length+' m';
+    by('scale').style.width=length/mpp+'px';
+    by('plus').disabled=zoom>=maxZoom();
+    by('minus').disabled=zoom===0;
+    map.classList.toggle('rt-draggable',zoom>0);
+    map.setAttribute('aria-label',zoom?'Mapa. Arrastra para desplazar o usa las flechas del teclado.':'Mapa del recorrido completo');
+    map.tabIndex=zoom?0:-1;
+    position(fraction,false);
+    generation++;
+    if(baseTiles&&tiles.childElementCount&&baseTiles.s===S){
+      tiles.style.transform='translate('+(offsetX-baseTiles.x)+'px,'+(offsetY-baseTiles.y)+'px)';
+    }else{
+      tiles.replaceChildren();
+      by('credit').hidden=true;by('status').hidden=false;
+    }
+    clearTimeout(renderTimer);
+    if(!drag)renderTimer=setTimeout(background,90);
+  }
+  function fit(){
+    by('comparison').hidden=!!routes[current].fictional||!all.checked||current>1;
+    by('comparison').textContent='El trazo por la UAT mide unos '+km(routes[0].len-routes[1].len)+' más que el de Av. Hidalgo. Están registrados en sentidos opuestos.';
+    W=map.clientWidth;H=map.clientHeight;
+    if(!W||!H)return;
+    let x0=1,x1=0,y0=1,y1=0;
+    for(const r of visibleTracks())for(const p of r.pts){
+      x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);
+    }
+    cx=baseX=(x0+x1)/2;cy=baseY=(y0+y1)/2;
+    baseS=Math.min((W-84)/(x1-x0),(H-92)/(y1-y0));
+    zoom=0;draw();
+  }
+  function maxZoom(){return Math.max(1,Math.min(6,Math.floor(Math.log2(256*2**18/baseS))))}
+  function constrain(){
+    const dx=W/2*(1/baseS-1/(baseS*2**zoom)),dy=H/2*(1/baseS-1/(baseS*2**zoom));
+    cx=Math.max(baseX-dx,Math.min(baseX+dx,cx));
+    cy=Math.max(baseY-dy,Math.min(baseY+dy,cy));
+  }
+  function zoomBy(delta){
+    pause();zoom=Math.max(0,Math.min(maxZoom(),zoom+delta));constrain();draw();
+  }
+  by('plus').onclick=()=>zoomBy(1);
+  by('minus').onclick=()=>zoomBy(-1);
+  by('fit').onclick=fit;
+  map.addEventListener('pointerdown',e=>{
+    if(!zoom||!e.isPrimary||e.button!==0||e.target.closest('button,a'))return;
+    pause();drag={x:e.clientX,y:e.clientY,cx,cy,id:e.pointerId};
+    map.setPointerCapture(e.pointerId);map.classList.add('rt-dragging');
+  });
+  map.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    cx=drag.cx-(e.clientX-drag.x)/S;cy=drag.cy-(e.clientY-drag.y)/S;
+    constrain();draw();
+  });
+  map.addEventListener('lostpointercapture',()=>{drag=null;map.classList.remove('rt-dragging');draw()});
+  map.addEventListener('keydown',e=>{
+    if(e.target!==map||!zoom)return;
+    const moves={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
+    const m=moves[e.key];if(!m)return;
+    e.preventDefault();pause();cx+=m[0]*65/S;cy+=m[1]*65/S;constrain();draw();
+  });
+  function position(f,follow=true){
+    const r=routes[current],d=f*r.len,pts=r.pts;
+    let lo=0,hi=pts.length-1;
+    while(hi-lo>1){const mid=(hi+lo)>>1;if(pts[mid].d<=d)lo=mid;else hi=mid}
+    const a=pts[lo],b=pts[hi],t=(d-a.d)/(b.d-a.d);
+    const pt={x:a.x+t*(b.x-a.x),y:a.y+t*(b.y-a.y)};
+    const [x,y]=drawXY(pt);
+    fraction=f;slider.value=Math.round(f*1000);
+    slider.setAttribute('aria-valuetext',km(d)+' de '+km(r.len));
+    by('km').textContent=km(d);
+    const cursor=by('position');
+    if(cursor){
+      cursor.setAttribute('transform','translate('+x+' '+y+')');
+      cursor.style.display=f===0||f===1?'none':'';
+    }
+    if(follow&&zoom&&(x<15||y<15||x>W-15||y>H-15)){
+      cx=pt.x;cy=pt.y;constrain();draw();
+    }
+  }
+  function buttonState(running){
+    play.querySelector('path').setAttribute('d',running?'M4 3H8V17H4ZM12 3H16V17H12Z':'M5 2L18 10L5 18Z');
+    play.querySelector('span').textContent=running?'Pausar':fraction===1?'Repetir':fraction?'Seguir':'Recorrer';
+    play.setAttribute('aria-label',running?'Pausar recorrido':fraction===1?'Repetir recorrido':fraction?'Continuar recorrido':'Reproducir recorrido');
+  }
+  function pause(){
+    if(frame!==null)cancelAnimationFrame(frame);
+    frame=null;buttonState(false);
+  }
+  play.onclick=()=>{
+    if(frame!==null){pause();return}
+    if(fraction===1)position(0);
+    const start=performance.now(),initial=fraction;
+    const tick=now=>{
+      position(Math.min(1,initial+Math.max(0,now-start)/16000));
+      if(fraction<1)frame=requestAnimationFrame(tick);else pause();
+    };
+    buttonState(true);frame=requestAnimationFrame(tick);
+  };
+  slider.oninput=()=>{position(+slider.value/1000);pause()};
+  function select(i){
+    current=i;fraction=0;pause();menu.value=String(i);
+    const r=routes[i];
+    lastSelection[r.fictional?1:0]=i;
+    root.style.setProperty('--route',r.color);
+    Array.from(list.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    by('readout').innerHTML='<span>'+(r.label)+'</span><b>≈ '+km(r.len)+'</b>';
+    fit();
+  }
+  menu.onchange=()=>select(Number(menu.value));
+  all.onchange=()=>{pause();fit()};
+  chooseGroup(0);
+  new ResizeObserver(()=>{if(W!==map.clientWidth||H!==map.clientHeight)fit()}).observe(map);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if(visible){clearTimeout(renderTimer);background()}else pause();
+  }).observe(map);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  window.addEventListener('online',background);
+})();
+
+</script>
+<script>
+(() => {
+  // Muestras del primer bloque de cuatro semanas de Ritmo, sin datos personales.
+  const warm=['Calentamiento',5,'Inicio suave y progresivo.'];
+  const cool=['Vuelta a la calma',5,'El ritmo baja poco a poco.'];
+  const sessions=[
+    ['Carrera suave',[warm,...[1,2,3].flatMap(i=>[['Trote '+i,2,'Trote a ritmo de conversación.'],['Recuperación '+i,2,'Caminata relajada entre intervalos.']]),['Caminata suave',3,'Paso cómodo.'],cool]],
+    ['Fuerza de cuerpo completo',[['Calentamiento',4,'Marcha y movilidad de hombros y cadera.'],['Circuito',11,'Sentadillas, flexiones, puentes, remo y plancha.'],['Vuelta a la calma',3,'Respiración y movilidad suave.']]],
+    ['Bicicleta suave',[warm,['Bloque continuo',15,'Pedaleo a ritmo de conversación.'],cool]]
+  ];
+  const el=id=>document.getElementById('rm-'+id);
+  const sports=Array.from(el('sports').children);
+  let sport=0,index=0,remaining=0,startedAt=0,clock=null,blocks;
+  function stop(){
+    if(clock!==null)clearInterval(clock);
+    clock=null;
+  }
+  function updateTime(ms){
+    const seconds=Math.ceil(ms/1000);
+    el('time').textContent=[Math.floor(seconds/60),seconds%60].map(v=>String(v).padStart(2,'0')).join(':');
+    el('arc').style.strokeDashoffset=blocks[index]?String(1-ms/(60000*blocks[index][1])):'0';
+  }
+  function display(){
+    const current=blocks[index],next=blocks[index+1];
+    el('number').textContent=current?'Bloque '+(index+1)+' de '+blocks.length:'Fin de la demo';
+    el('stage').textContent=current?current[0]:'Sesión terminada';
+    el('effort').textContent=current?current[2]:'En la app puedes registrar tu esfuerzo y tus sensaciones.';
+    el('after').textContent=next?'Sigue '+next[0].toLowerCase()+' · '+next[1]+' min':current?'Último bloque':'Prueba otra actividad o repite la sesión.';
+    el('skip').disabled=!current;
+    el('skip').textContent=current&&!next?'Finalizar':'Siguiente bloque';
+    el('start').textContent=!current?'Repetir':clock!==null?'Pausar':remaining<current[1]*60000?'Continuar':'Iniciar';
+    Array.from(el('bars').children).forEach((item,i)=>item.className=i<index?'done':i===index?'now':'');
+    updateTime(remaining);
+  }
+  function reset(choice){
+    stop();sport=choice;index=0;
+    sports.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sport)));
+    blocks=sessions[sport][1];remaining=blocks[0][1]*60000;
+    el('name').textContent=sessions[sport][0];
+    el('total').textContent=blocks.reduce((total,b)=>total+b[1],0)+' min';
+    el('bars').replaceChildren(...blocks.map(b=>{const segment=document.createElement('span');segment.style.flex=b[1];return segment}));
+    display();
+  }
+  function advance(){
+    if(index>=blocks.length)return;
+    index++;remaining=blocks[index]?blocks[index][1]*60000:0;
+    if(!remaining)stop();
+    startedAt=performance.now();display();
+  }
+  function tick(){
+    let left=remaining-(performance.now()-startedAt);
+    while(left<=0&&index<blocks.length){
+      advance();
+      if(clock===null)return;
+      remaining+=left;left=remaining;
+    }
+    updateTime(left);
+  }
+  el('start').onclick=()=>{
+    if(clock!==null){
+      tick();
+      if(clock===null)return;
+      remaining=Math.max(0,remaining-(performance.now()-startedAt));stop();
+    }else{
+      if(!blocks[index])reset(sport);
+      startedAt=performance.now();clock=setInterval(tick,200);
+    }
+    display();
+  };
+  el('reset').onclick=()=>reset(sport);
+  el('skip').onclick=advance;
+  sports.forEach((btn,i)=>btn.onclick=()=>{if(sport!==i)reset(i)});
+  reset(0);
+})();
+</script>
+</body>
+</html>
