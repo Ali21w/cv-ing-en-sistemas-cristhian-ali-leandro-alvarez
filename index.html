@@ -1,4 +1,4 @@
-<!doctype html><html lang="es-MX"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ali Leandro · Proyectos de docencia e ingeniería</title>
+<!doctype html><html lang="es-MX"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cristhian Ali Leandro Alvarez · Ingeniería en sistemas</title>
 <style>
 *{box-sizing:border-box}body{background:#fafbf8;color:#122e34;margin:0;font:17px/1.5 Arial,sans-serif}main,nav,footer{width:min(1190px,90%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:20px}nav{height:90px;border-bottom:1px solid #ccd6d1}nav b{font-size:20px;letter-spacing:-.8px;display:flex;gap:11px;align-items:center}nav a,footer a{color:inherit;text-decoration:none;font-size:15px;font-weight:bold}nav a+a{margin-left:30px}a:hover{text-decoration:underline}header{display:grid;grid-template-columns:46% 51%;gap:3%;align-items:center;padding:60px 0 64px}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:550;letter-spacing:-.055em;line-height:1.02}h1{font-size:clamp(3rem,5.6vw,5rem);margin:19px 0 24px}h2{font-size:clamp(2rem,3.5vw,3.2rem)}h3{font-size:1.65rem;margin:10px 0}p{color:#41595c;max-width:47ch}header p{font-size:1.16rem}small{font:600 13px/1.5 monospace;letter-spacing:1.3px;text-transform:uppercase;color:#067862}button,.btn{font:600 15px Arial;border:none;cursor:pointer;border-radius:7px;padding:15px 21px;display:inline-block;background:#113338;color:white;text-decoration:none}button:hover,.btn:hover{background:#056454;text-decoration:none}header .btn{margin-top:28px}.hero{border-radius:19px;background:#0d353a;color:white;padding:24px 27px 23px;overflow:hidden}.hero small{color:#a8efc3}.hero .row b{font-size:16px}.hero svg{display:block;width:110%;margin:0 -5%}.hero label,.controls{display:flex;align-items:center;gap:16px;font-size:15px}.hero label{padding-top:15px;border-top:1px solid #477071}.hero strong{color:#c4f480;white-space:nowrap}input{flex:1;min-width:45px;accent-color:#baf575;cursor:pointer}section{border-top:1px solid #bdccc6;padding:38px 0 64px}#trabajos{scroll-margin-top:12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:46px 30px;margin-top:30px}article{position:relative}article svg,#art svg{display:block;width:100%;border-radius:14px}article svg{margin-bottom:18px}article p{max-width:55ch}article button{background:transparent;color:#006d5d;padding:14px 0 5px;border-bottom:1px solid;border-radius:0}article button:hover{background:none;color:#0d3336}article button:after{position:absolute;inset:0;content:''}article:hover svg{filter:saturate(1.24)}#perfil{display:grid;grid-template-columns:1fr 2fr;gap:23px}#perfil p{max-width:62ch;margin-bottom:14px}footer{padding:27px 0;border-top:1px solid #bdccc6;flex-wrap:wrap}dialog{width:min(660px,95vw);background:#fafbf8;color:inherit;border:0;border-radius:18px;padding:25px}dialog::backdrop{background:#001a21aa}dialog h2{font-size:2rem}dialog button{padding:8px 13px;font-size:21px}dialog p{margin:14px 0;max-width:none}.controls{padding:15px 0;font-weight:bold;flex-wrap:wrap}.controls input{width:100px;accent-color:#00765e}.controls button{font-size:14px}.controls button[aria-pressed=true]{background:#008461}output{display:block;padding:15px;background:#e4efe8;border-radius:9px}dialog a{display:inline-block;margin-top:16px;color:#066758}body:has(dialog[open]){overflow:hidden}
 @media(max-width:800px){header,.grid,#perfil{grid-template-columns:1fr;gap:30px}header{padding:37px 0}nav{height:72px}nav a+a{margin-left:16px}nav a:first-child{display:none}h1{font-size:clamp(3rem,11vw,4rem)}header p{font-size:17px}.hero{padding:17px}.hero .row,.hero label{gap:8px;font-size:14px}.hero small{font-size:11px}.hero .row b{font-size:14px}nav b{font-size:17px}small{font-size:12px}.grid{gap:36px}dialog{padding:16px}.controls{gap:9px}.controls button{padding:10px 7px}footer{font-size:14px}section{padding-bottom:38px}}
@@ -261,11 +261,32 @@
  #ritmo #rm-skip{flex:1.5}.rm-info{font-size:12px}
 }
 
+
+/* Dos perfiles y accesos directos a los laboratorios */
+.cv-switch{display:inline-flex;align-items:center;gap:4px;background:#e4ebe5;border:1px solid #d3ded7;border-radius:10px;padding:4px;margin-top:24px;flex-wrap:wrap}
+.cv-switch a{color:#345650;text-decoration:none;font-weight:bold;font-size:14px;padding:9px 12px;border-radius:7px}
+.cv-switch a[aria-current="page"]{background:#113338;color:white}
+.cv-switch a:hover:not([aria-current="page"]){background:white;text-decoration:underline}
+.cv-switch a:focus-visible,.lab-actions a:focus-visible,.lab-actions button:focus-visible{outline:3px solid #b46627;outline-offset:3px}
+header .cv-switch + .btn{display:table;margin-top:16px}
+article button:after{content:none;display:none}
+.lab-actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:13px}
+.lab-actions button,.lab-actions a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:6px 0;border-bottom:1px solid #006d5d;font:600 15px/1.35 Arial;color:#006d5d;text-decoration:none;border-radius:0;background:transparent}
+.lab-actions a:hover,.lab-actions button:hover{color:#0d3336;border-color:#0d3336;text-decoration:none}
+.lab-actions a{gap:6px}
+.lab-actions a::after{content:"↗";font-size:17px}
+#trabajos .cv-group-title{font-size:clamp(1.55rem,2.6vw,2.2rem);letter-spacing:-.04em;margin:42px 0 18px}
+#trabajos .cv-group-title+#transporte-publico{margin-top:0}
+#trabajos .cv-group-title+#cards{margin-top:0}
+body.cv-docente #cards{margin-top:30px;margin-bottom:44px}
+body.cv-docente #taller-delta{margin-bottom:45px}
+@media(max-width:580px){.lab-actions{gap:10px 18px}.lab-actions button,.lab-actions a{font-size:14px}.cv-switch a{padding:8px 10px}}
+
 </style>
-<nav><b><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0c383a"/><path d="M6 26L16 8L26 26H6M13 26L23 8L31 26" fill="none" stroke="#bdfa82" stroke-width="2.2"/></svg>Ali Leandro</b><div><a href="#trabajos">Proyectos</a><a href="#perfil">Perfil</a><a href="#contacto">Contacto</a></div></nav>
-<main><header><div><small>Ingeniería en sistemas · Docencia</small><h1>Cristhian Ali<br>Leandro Alvarez</h1><p>Desarrollo aplicaciones Android de movilidad y entrenamiento. Aquí puedes probar el prototipo web de transporte público, explorar Ritmo y usar los laboratorios de matemáticas e ingeniería que diseño para mis clases.</p><a class="btn" href="#trabajos">Explorar proyectos</a></div>
+<body class="cv-ingenieria"><nav><b><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0c383a"/><path d="M6 26L16 8L26 26H6M13 26L23 8L31 26" fill="none" stroke="#bdfa82" stroke-width="2.2"/></svg>Ali Leandro</b><div><a href="#trabajos">Proyectos</a><a href="#perfil">Perfil</a><a href="#contacto">Contacto</a></div></nav>
+<main><header><div><small>Ingeniería en sistemas</small><h1>Cristhian Ali<br>Leandro Alvarez</h1><p>Desarrollo aplicaciones Android de movilidad y entrenamiento. También diseño modelos, simulaciones y herramientas interactivas para resolver problemas de matemáticas e ingeniería.</p><div class="cv-switch" role="navigation" aria-label="Versión del portafolio"><a href="docente.html">CV docente</a><a href="./" aria-current="page">CV ingeniería</a></div><a class="btn" href="#trabajos">Explorar proyectos</a></div>
 <div class="hero"><div class="row"><small>Geometría interactiva</small><b>Puente peatonal</b></div><div id="bridge"></div><label>Posición del pilar<input id="slider" type="range" min="1" max="14" value="6"><strong id="pos"></strong></label></div></header>
-<section id="trabajos"><div class="row"><h2>Proyectos seleccionados</h2></div><div id="transporte-publico" role="region" aria-labelledby="rt-title">
+<section id="trabajos"><div class="row"><h2>Proyectos de ingeniería</h2></div><div id="transporte-publico" role="region" aria-labelledby="rt-title">
   <div class="rt-info">
     <small>Movilidad urbana · Tamaulipas</small>
     <h3 id="rt-title">Rutas de transporte público</h3>
@@ -315,7 +336,6 @@
     </div>
   </div>
 </div>
-
 <div id="ritmo" role="region" aria-labelledby="rm-title">
   <div class="rm-story">
     <small>Salud y actividad física · Android</small>
@@ -360,7 +380,6 @@
     <div class="rm-info">Sesiones de ejemplo. Puedes saltar de un bloque a otro para probar el temporizador.</div>
   </div>
 </div>
-
 <div id="taller-delta" aria-labelledby="td-name" role="region">
   <div class="td-cover">
     <div>
@@ -407,6 +426,7 @@
     </div>
   </div>
 </div>
+<h3 class="cv-group-title">Laboratorios educativos</h3>
 <div class="grid" id="cards"></div></section>
 <section id="perfil"><h2>Perfil</h2><div><p>Soy egresado de Ingeniería en Sistemas Computacionales del ICEST. Imparto matemáticas en preparatoria y trabajo con grupos universitarios en cálculo, estática y administración de la producción.</p><p>En mis clases empiezo con una pregunta concreta. Después, los estudiantes modifican una variable, prueban su predicción y explican lo que cambia en la gráfica o en el modelo.</p><p>También he desarrollado sitios web, aplicaciones móviles y proyectos de robótica con Arduino.</p></div></section></main>
 <footer id="contacto"><b>Cristhian Ali Leandro Alvarez</b><a href="mailto:cristhianali622@gmail.com">cristhianali622@gmail.com</a></footer>
@@ -458,7 +478,7 @@ return svg(bg,s)}
 function openDemo(i){let [t,,desc,q,l,min,max,n]=data[i];$('title').textContent=t;$('question').textContent=q;$('original').hidden=i>1;$('original').style.display=i>1?'none':'inline-block';if(i<2)$('original').href=links[i]
 let box=$('control');if(i<3){box.innerHTML='<label for="range">'+l+'</label><input id="range" type="range" min="'+min+'" max="'+max+'" value="'+n+'"><b id="val">'+n+'</b>';$('range').oninput=e=>{let v=+e.target.value;$('val').textContent=v;render(i,v)}}else{box.innerHTML=methods.map((name,j)=>'<button aria-pressed="'+(j==n)+'">'+name+'</button>').join('');[...box.children].forEach((b,j)=>b.onclick=()=>{for(let btn of box.children)btn.setAttribute('aria-pressed',btn===b);render(i,j)})}
 render(i,n);$('demo').showModal();$('demo').scrollTop=0}
-$('cards').innerHTML=data.map(([title,tag,desc,,,,,n],i)=>'<article>'+render(i,n,true)+'<small>'+tag+'</small><h3>'+title+'</h3><p>'+desc+'</p><button aria-label="Explorar '+title+'" onclick="openDemo('+i+')">'+['Probar gráfica','Mover el pilar','Comparar planes','Comparar métodos'][i]+'</button></article>').join('')
+$('cards').innerHTML=data.map(([title,tag,desc,,,,,n],i)=>'<article>'+render(i,n,true)+'<small>'+tag+'</small><h3>'+title+'</h3><p>'+desc+'</p><div class="lab-actions"><button aria-label="Explorar '+title+'" onclick="openDemo('+i+')">'+['Probar gráfica','Mover el pilar','Comparar planes','Comparar métodos'][i]+'</button>'+(links[i]?'<a href="'+links[i]+'" target="_blank" rel="noopener" aria-label="Ver laboratorio de '+title+' en Google Sites">Ver laboratorio en Google Sites</a>':'')+'</div></article>').join('')
 </script>
 <script>
 // Taller Delta. Los tiempos proceden de los diagramas del informe.
@@ -942,4 +962,5 @@ $('cards').innerHTML=data.map(([title,tag,desc,,,,,n],i)=>'<article>'+render(i,n
   reset(0);
 })();
 </script>
+</body>
 </html>
